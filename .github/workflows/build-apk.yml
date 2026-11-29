@@ -37,28 +37,193 @@ jobs:
           echo "ANDROID_SDK_ROOT=$SDK_ROOT" >> $GITHUB_ENV
           echo "$SDK_ROOT/cmdline-tools/latest/bin:$SDK_ROOT/platform-tools" >> $GITHUB_PATH
 
-      - name: Install Dependencies
-        run: npm install
-
-      - name: Add Android Platform
-        run: npx cap add android
-
-      - name: Configure Android Permissions & App Name
+      - name: Generate Project Files & App Code
         run: |
-          MANIFEST="android/app/src/main/AndroidManifest.xml"
-          sed -i 's/<uses-permission android:name="android.permission.INTERNET" \/>/<uses-permission android:name="android.permission.INTERNET" \/>\n    <uses-permission android:name="android.permission.BLUETOOTH" \/>\n    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" \/>\n    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" \/>\n    <uses-permission android:name="android.permission.BLUETOOTH_SCAN" \/>\n    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" \/>\n    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" \/>\n    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" \/>/' "$MANIFEST"
+          mkdir -p www
 
-      - name: Sync Capacitor Web Assets
-        run: npx cap sync android
+          cat << 'EOF' > package.json
+          {
+            "name": "luckyid-printer",
+            "version": "1.0.0",
+            "description": "LuckyID - Cetak Struk Thermal Bluetooth & Vision AI",
+            "main": "index.js",
+            "scripts": {
+              "build": "echo 'Ready'"
+            },
+            "dependencies": {
+              "@capacitor/android": "^6.1.2",
+              "@capacitor/core": "^6.1.2"
+            },
+            "devDependencies": {
+              "@capacitor/cli": "^6.1.2"
+            }
+          }
+          EOF
 
-      - name: Build Debug APK
-        run: |
-          cd android
-          chmod +x gradlew
-          ./gradlew assembleDebug
+          cat << 'EOF' > capacitor.config.json
+          {
+            "appId": "com.luckyid.printer",
+            "appName": "LuckyID",
+            "webDir": "www",
+            "server": {
+              "androidScheme": "https"
+            }
+          }
+          EOF
 
-      - name: Upload LuckyID APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: LuckyID-Android-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          cat << 'EOF' > www/index.html
+          <!DOCTYPE html>
+          <html lang="id">
+          <head>
+            <meta charset="UTF-8" />
+            <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <title>LuckyID - Cetak Struk Thermal Bluetooth</title>
+            <script src="https://cdn.tailwindcss.com"></script>
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+            <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+            <style>
+              * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+              body { font-family: 'Inter', sans-serif; background-color: #F4F5F9; color: #1E2029; margin: 0; padding: 0; user-select: none; }
+              .receipt-font { font-family: 'JetBrains Mono', 'Courier New', monospace; }
+              .dotted-canvas { background-color: #F3F4F8; background-image: radial-gradient(#CBD2E0 1.3px, transparent 1.3px); background-size: 16px 16px; }
+              .receipt-paper { position: relative; background: #FFFFFF; box-shadow: 0 12px 30px -8px rgba(15, 23, 42, 0.14); }
+              .receipt-paper::before { content: ""; position: absolute; top: -8px; left: 0; right: 0; height: 8px; background: linear-gradient(-45deg, #FFFFFF 4px, transparent 0), linear-gradient(45deg, #FFFFFF 4px, transparent 0); background-size: 8px 8px; }
+              .receipt-paper::after { content: ""; position: absolute; bottom: -8px; left: 0; right: 0; height: 8px; background: linear-gradient(-135deg, #FFFFFF 4px, transparent 0), linear-gradient(135deg, #FFFFFF 4px, transparent 0); background-size: 8px 8px; }
+              .no-scrollbar::-webkit-scrollbar { display: none; }
+              .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+            </style>
+          </head>
+          <body class="max-w-md mx-auto min-h-screen bg-[#F4F5F9] shadow-xl relative">
+            <input type="file" id="hiddenFileInput" accept="image/*" class="hidden" />
+
+            <!-- SCREEN: BERANDA -->
+            <div id="screenHome" class="min-h-screen pb-28 px-4 pt-4">
+              <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-slate-700 to-slate-900 flex flex-col items-center justify-center shadow-sm border border-slate-600">
+                    <div class="w-6 h-2 bg-white rounded-t-sm"></div>
+                    <div class="w-7 h-4 bg-slate-400 rounded-b-sm flex items-center justify-center">
+                      <span class="text-[5px] font-bold text-slate-900 tracking-tighter">LUCKYID</span>
+                    </div>
+                  </div>
+                  <span class="text-2xl font-black italic tracking-tight text-slate-800">LuckyID</span>
+                </div>
+                <div class="flex items-center gap-1.5 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                  <span class="text-xs font-semibold text-emerald-700">Online</span>
+                </div>
+              </div>
+
+              <div class="bg-gradient-to-r from-indigo-50 via-purple-50 to-blue-50 border border-indigo-100 rounded-2xl p-3 mb-4 flex items-center gap-3 shadow-xs">
+                <div class="w-12 h-14 bg-white rounded-xl border border-slate-200 shadow-xs flex flex-col items-center justify-center shrink-0 p-1">
+                  <div class="text-[7px] font-black text-indigo-700">LuckyID</div>
+                  <div class="w-8 h-1 bg-indigo-500 rounded my-1"></div>
+                  <div class="w-7 h-5 bg-slate-100 rounded border border-slate-200"></div>
+                </div>
+                <div class="flex-1 text-center">
+                  <div class="text-xs font-extrabold text-indigo-900 leading-tight uppercase">DISKON 50% UNTUK LANGGANAN TAHUN PERTAMA</div>
+                  <div class="text-[10px] text-slate-500 mt-0.5 leading-tight">Cetak bukti transfer, token PLN & tagihan instan dengan AI</div>
+                </div>
+              </div>
+
+              <div class="bg-white rounded-2xl p-4 mb-3.5 shadow-xs border border-slate-100">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="bg-slate-100 text-slate-600 text-[11px] font-bold px-2.5 py-1 rounded-md tracking-wide">FREE</span>
+                  <button type="button" id="btnHelp" class="bg-[#3B30B8] active:scale-95 transition text-white text-xs font-bold px-3.5 py-2 rounded-xl flex items-center gap-1.5 shadow-xs">BANTUAN</button>
+                </div>
+                <div class="bg-[#F6F7FB] rounded-xl px-3.5 py-2.5 flex items-center justify-between">
+                  <div class="overflow-hidden pr-2">
+                    <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">ID PERANGKAT</div>
+                    <div id="deviceIdText" class="text-xs font-semibold text-slate-700 truncate mt-0.5">LID-823631d84624757dab8a0f9966ba230f</div>
+                  </div>
+                  <button type="button" id="btnCopyDevice" class="w-9 h-9 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-slate-500 active:scale-90 transition shrink-0">Salin</button>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2.5 mb-4">
+                <div class="flex-1 bg-white rounded-2xl px-4 py-3 shadow-xs border border-slate-100 flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                  <span class="text-sm font-medium text-slate-600">Sisa Kuota: <strong id="quotaCount" class="text-slate-900 font-bold">12</strong></span>
+                </div>
+                <button type="button" id="btnAddQuota" class="bg-[#3B30B8] active:scale-95 transition text-white text-sm font-bold px-5 py-3 rounded-2xl shadow-xs">Isi Kuota</button>
+              </div>
+
+              <button type="button" data-action-type="transfer" class="menu-trigger w-full text-left bg-gradient-to-br from-[#4338CA] to-[#3124A6] active:scale-[0.98] transition rounded-3xl p-5 mb-3.5 text-white shadow-md flex items-center justify-between">
+                <div class="pr-3">
+                  <div class="text-lg font-extrabold tracking-tight">Cetak Bukti Transfer</div>
+                  <div class="text-xs text-indigo-100 mt-1 leading-relaxed">Pilih bukti transfer dari galeri, ubah menjadi struk.</div>
+                </div>
+                <div class="w-12 h-12 rounded-2xl bg-white/15 flex items-center justify-center shrink-0 font-bold">TF</div>
+              </button>
+
+              <div class="grid grid-cols-2 gap-3 mb-4">
+                <button type="button" data-action-type="token" class="menu-trigger text-left bg-white active:scale-[0.98] transition rounded-3xl p-4 shadow-xs border border-slate-100">
+                  <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-500 flex items-center justify-center mb-3 font-extrabold">PLN</div>
+                  <div class="text-sm font-extrabold text-slate-800">Token Listrik</div>
+                  <div class="text-[11px] text-slate-400 mt-0.5">Upload bukti PLN</div>
+                </button>
+                <button type="button" data-action-type="tagihan" class="menu-trigger text-left bg-white active:scale-[0.98] transition rounded-3xl p-4 shadow-xs border border-slate-100">
+                  <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center mb-3 font-extrabold">TAG</div>
+                  <div class="text-sm font-extrabold text-slate-800">Cetak Tagihan</div>
+                  <div class="text-[11px] text-slate-400 mt-0.5">Upload struk tagihan</div>
+                </button>
+              </div>
+
+              <div class="mb-2">
+                <div class="flex items-center justify-between mb-2.5 px-1">
+                  <h2 class="text-sm font-extrabold text-slate-800">Riwayat Terbaru</h2>
+                  <button type="button" id="btnSeeAllHistory" class="text-xs font-bold text-[#3B30B8]">Lihat Semua</button>
+                </div>
+                <div id="homeHistoryList" class="space-y-2.5"></div>
+              </div>
+            </div>
+
+            <!-- SCREEN: RIWAYAT LENGKAP -->
+            <div id="screenHistory" class="hidden min-h-screen pb-28 px-4 pt-4">
+              <div class="flex items-center justify-between mb-4">
+                <h1 class="text-xl font-extrabold text-slate-900">Riwayat Struk</h1>
+                <button type="button" id="btnClearHistory" class="text-xs font-bold text-rose-600 bg-rose-50 px-3 py-1.5 rounded-xl">Hapus Semua</button>
+              </div>
+              <div class="mb-3">
+                <input type="text" id="historySearch" placeholder="Cari nama, rekening, IDPEL, atau nominal..." class="w-full bg-white border border-slate-200 rounded-2xl px-4 py-3 text-sm focus:outline-none focus:border-indigo-600" />
+              </div>
+              <div class="flex gap-2 overflow-x-auto no-scrollbar mb-4">
+                <button type="button" data-filter="all" class="hist-filter px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#3B30B8] text-white shrink-0">Semua</button>
+                <button type="button" data-filter="transfer" class="hist-filter px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-slate-600 border border-slate-200 shrink-0">Transfer</button>
+                <button type="button" data-filter="token" class="hist-filter px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-slate-600 border border-slate-200 shrink-0">Token PLN</button>
+                <button type="button" data-filter="tagihan" class="hist-filter px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-slate-600 border border-slate-200 shrink-0">Tagihan</button>
+              </div>
+              <div id="fullHistoryList" class="space-y-2.5"></div>
+            </div>
+
+            <!-- SCREEN: PRINTER -->
+            <div id="screenPrinter" class="hidden min-h-screen pb-28 px-4 pt-4">
+              <h1 class="text-xl font-extrabold text-slate-900 mb-4">Printer Bluetooth</h1>
+              <div class="bg-white rounded-3xl p-5 shadow-xs border border-slate-100 mb-4">
+                <div class="mb-4">
+                  <div class="text-xs font-semibold text-slate-400">Status Koneksi</div>
+                  <div id="btStatusLabel" class="text-base font-extrabold text-amber-600">Bluetooth Mati / Belum Terhubung</div>
+                </div>
+                <button type="button" id="btnConnectBtPage" class="w-full bg-[#3B30B8] active:scale-[0.98] transition text-white font-bold py-3.5 rounded-2xl text-sm shadow-sm mb-2.5">Cari & Hubungkan Printer Thermal</button>
+                <button type="button" id="btnTestPrint" class="w-full bg-slate-100 active:scale-[0.98] transition text-slate-700 font-bold py-3 rounded-2xl text-sm">Cetak Struk Uji Coba</button>
+              </div>
+            </div>
+
+            <!-- SCREEN: SETELAN -->
+            <div id="screenSettings" class="hidden min-h-screen pb-28 px-4 pt-4">
+              <h1 class="text-xl font-extrabold text-slate-900 mb-4">Setelan Toko & Struk</h1>
+              <div class="bg-white rounded-3xl p-5 shadow-xs border border-slate-100 space-y-4">
+                <div>
+                  <label class="block text-xs font-bold text-slate-500 uppercase mb-1.5">Nama Agen / Toko</label>
+                  <input type="text" id="setStoreName" class="w-full bg-[#F6F7FB] border border-slate-200 rounded-xl px-3.5 py-3 text-sm font-bold text-slate-800" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-500 uppercase mb-1.5">TID Terminal</label>
+                  <input type="text" id="setTid" class="w-full bg-[#F6F7FB] border border-slate-200 rounded-xl px-3.5 py-3 text-sm font-bold text-slate-800" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-500 uppercase mb-1.5">Biaya Admin Default (Rp)</label>
+                  <input type="number" id="setDefaultAdmin" class="w-full bg-[#F6F7FB] border border-slate-200 rounded-xl px-3.5 py-3 text-sm font-bold text-slate-800" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-500 uppercase mb-1.5">Gemini Vision API Key (Opsional

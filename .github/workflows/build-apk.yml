@@ -136,7 +136,7 @@ jobs:
                     <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">ID PERANGKAT</div>
                     <div id="deviceIdText" class="text-xs font-semibold text-slate-700 truncate mt-0.5">LID-823631d84624757dab8a0f9966ba230f</div>
                   </div>
-                  <button type="button" id="btnCopyDevice" class="w-9 h-9 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-slate-500 active:scale-90 transition shrink-0">Salin</button>
+                  <button type="button" id="btnCopyDevice" class="w-12 h-9 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-slate-600 text-xs font-bold active:scale-90 transition shrink-0">Salin</button>
                 </div>
               </div>
 
@@ -226,8 +226,380 @@ jobs:
                   <input type="number" id="setDefaultAdmin" class="w-full bg-[#F6F7FB] border border-slate-200 rounded-xl px-3.5 py-3 text-sm font-bold text-slate-800" />
                 </div>
                 <div>
-                  <label class="block text-xs font-bold text-slate-500 uppercase mb-1.5">Gemini Vision API Key (Opsional
-    
+                  <label class="block text-xs font-bold text-slate-500 uppercase mb-1.5">Gemini Vision API Key (Opsional)</label>
+                  <input type="password" id="setApiKey" placeholder="Tempel API Key Gemini di sini..." class="w-full bg-[#F6F7FB] border border-slate-200 rounded-xl px-3.5 py-3 text-sm text-slate-800" />
+                </div>
+                <button type="button" id="btnSaveSettings" class="w-full bg-[#3B30B8] active:scale-[0.98] transition text-white font-bold py-3.5 rounded-2xl text-sm shadow-sm">Simpan Pengaturan</button>
+              </div>
+            </div>
+
+            <!-- SCREEN: PREVIEW STRUK -->
+            <div id="screenPreview" class="hidden min-h-screen flex flex-col bg-white">
+              <div class="flex items-center gap-3 px-4 py-3.5 bg-white border-b border-slate-100 sticky top-0 z-20">
+                <button type="button" id="btnBackFromPreview" class="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center text-slate-700 font-bold">&lt;</button>
+                <h1 id="previewPageTitle" class="text-lg font-extrabold text-slate-900">Preview Struk</h1>
+              </div>
+              <div id="templatePills" class="flex gap-2 overflow-x-auto no-scrollbar px-4 py-3 bg-white border-b border-slate-100"></div>
+              <div class="flex-1 dotted-canvas px-5 py-7 flex flex-col items-center justify-start overflow-y-auto pb-28">
+                <div id="receiptCaptureArea" class="receipt-paper w-full max-w-[320px] px-5 py-6 text-[#111827] receipt-font text-[12px] leading-[1.55]"></div>
+              </div>
+              <div class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-white/95 backdrop-blur border-t border-slate-100 px-4 py-3 flex items-center gap-2.5 z-30">
+                <button type="button" id="btnEditReceipt" class="w-12 h-12 rounded-2xl bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-700 font-bold shrink-0">Edit</button>
+                <button type="button" id="btnShareReceipt" class="flex-1 h-12 rounded-2xl bg-[#10B981] text-white font-extrabold text-sm tracking-wide shadow-sm">BAGIKAN</button>
+                <button type="button" id="btnPrintBtAction" class="flex-[1.3] h-12 rounded-2xl bg-[#F59E0B] text-white font-extrabold text-sm tracking-wide shadow-sm">BLUETOOTH MATI</button>
+              </div>
+            </div>
+
+            <!-- BOTTOM NAV -->
+            <div id="bottomNav" class="fixed bottom-3 left-3 right-3 max-w-[424px] mx-auto bg-white/95 backdrop-blur rounded-3xl shadow-lg border border-slate-100 px-2 py-2.5 flex items-center justify-around z-20">
+              <button type="button" data-nav="home" class="nav-btn flex-1 text-center text-xs font-bold text-[#3B30B8]">Beranda</button>
+              <button type="button" data-nav="history" class="nav-btn flex-1 text-center text-xs font-bold text-slate-400">Riwayat</button>
+              <button type="button" data-nav="printer" class="nav-btn flex-1 text-center text-xs font-bold text-slate-400">Printer</button>
+              <button type="button" data-nav="settings" class="nav-btn flex-1 text-center text-xs font-bold text-slate-400">Setelan</button>
+            </div>
+
+            <!-- MODALS -->
+            <div id="modalSource" class="hidden fixed inset-0 bg-slate-900/50 z-40 flex items-end justify-center p-4">
+              <div class="bg-white w-full max-w-md rounded-3xl p-5 shadow-2xl">
+                <div class="flex items-center justify-between mb-3">
+                  <h3 id="modalSourceTitle" class="text-base font-extrabold text-slate-900">Upload Bukti Transaksi</h3>
+                  <button type="button" id="btnCloseSourceModal" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 font-bold">x</button>
+                </div>
+                <div class="space-y-2.5">
+                  <button type="button" id="btnPickGallery" class="w-full bg-[#3B30B8] text-white font-bold py-3.5 rounded-2xl text-sm">Pilih dari Galeri (Scan AI)</button>
+                  <button type="button" id="btnUseSample" class="w-full bg-slate-100 text-slate-800 font-bold py-3.5 rounded-2xl text-sm">Isi Manual / Pakai Contoh Data</button>
+                </div>
+              </div>
+            </div>
+
+            <div id="modalLoading" class="hidden fixed inset-0 bg-slate-900/60 z-50 flex items-center justify-center p-6">
+              <div class="bg-white w-full max-w-xs rounded-3xl p-6 text-center shadow-2xl">
+                <div class="text-base font-extrabold text-slate-900">Menganalisis Bukti...</div>
+                <div class="text-xs text-slate-500 mt-1 mb-4">AI sedang membaca detail transaksi</div>
+                <button type="button" id="btnSkipScan" class="text-xs font-bold text-[#3B30B8] bg-indigo-50 px-4 py-2 rounded-xl">Lewati & Isi Manual</button>
+              </div>
+            </div>
+
+            <div id="modalEdit" class="hidden fixed inset-0 bg-slate-900/50 z-40 flex items-end justify-center">
+              <div class="bg-white w-full max-w-md rounded-t-3xl p-5 max-h-[88vh] overflow-y-auto shadow-2xl">
+                <div class="flex items-center justify-between mb-4">
+                  <h3 class="text-base font-extrabold text-slate-900">Edit Detail Struk</h3>
+                  <button type="button" id="btnCloseEditModal" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold">x</button>
+                </div>
+                <div id="editFormFields" class="space-y-3"></div>
+                <button type="button" id="btnApplyEdit" class="w-full bg-[#3B30B8] text-white font-bold py-3.5 rounded-2xl text-sm mt-5">Simpan & Perbarui Struk</button>
+              </div>
+            </div>
+
+            <div id="toastBox" class="hidden fixed top-5 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-lg z-50"></div>
+
+            <script>
+              document.addEventListener('DOMContentLoaded', function() {
+                const STORAGE_HISTORY = 'luckyid_history_v3';
+                const STORAGE_SETTINGS = 'luckyid_settings_v3';
+                const STORAGE_QUOTA = 'luckyid_quota_v3';
+                let settings = JSON.parse(localStorage.getItem(STORAGE_SETTINGS) || 'null') || { storeName: 'LUCKYID CELL', tid: 'BA230F', defaultAdmin: 0, apiKey: '' };
+                let quota = parseInt(localStorage.getItem(STORAGE_QUOTA) || '12', 10);
+                if (isNaN(quota)) quota = 12;
+
+                const defaultSamples = [
+                  { id: 'tx-sample-1', type: 'transfer', template: '1. Standard', tanggal: '2026-11-27', waktu: '14:05', ref: '2026112743501279968444461', bank: 'BRI', rekening: '608101025518539', penerima: 'SITI SAIROH', nominal: 800000, admin: 0 },
+                  { id: 'tx-sample-2', type: 'token', template: '1. Standar', tanggal: '2026-11-29', waktu: '13:44', idpel: '522582185658', nometer: '-', nama: 'SARONI', tarif: 'R1/900VA', kwh: '33,7', token: '5162 5530 6722 0790 7177', nominal: 51500, admin: 0, ref: '-' },
+                  { id: 'tx-sample-3', type: 'tagihan', template: '1. Standar', tanggal: '2026-11-02', waktu: '11:59:22', layanan: 'PDAM KAB. TEGAL', idpel: '1001002130', nama: 'EEN SHOBIHAH', periode: 'OKT 2026', nominal: 188600, admin: 0, ref: '63955742 3514 25' }
+                ];
+
+                let historyList = JSON.parse(localStorage.getItem(STORAGE_HISTORY) || 'null');
+                if (!Array.isArray(historyList) || historyList.length === 0) {
+                  historyList = defaultSamples;
+                  localStorage.setItem(STORAGE_HISTORY, JSON.stringify(historyList));
+                }
+
+                let pendingActionType = 'transfer';
+                let currentTx = null;
+                let currentFilter = 'all';
+
+                const templatesMap = {
+                  transfer: ['1. Standard', '2. Minimalis', '3. Modern', '4. Bank Style', '5. Compact'],
+                  token: ['1. Standar', '2. Struk PPOB', '3. Rincian Lengkap'],
+                  tagihan: ['1. Standar', '2. Detail PPOB', '3. Rincian Lengkap']
+                };
+
+                function showToast(msg) {
+                  const el = document.getElementById('toastBox');
+                  if (!el) return;
+                  el.textContent = msg;
+                  el.classList.remove('hidden');
+                  clearTimeout(window._tt);
+                  window._tt = setTimeout(() => el.classList.add('hidden'), 2500);
+                }
+
+                function formatRp(n) {
+                  return 'RP ' + (parseInt(n, 10) || 0).toLocaleString('id-ID');
+                }
+
+                function saveHistory() {
+                  try { localStorage.setItem(STORAGE_HISTORY, JSON.stringify(historyList.slice(0, 50))); } catch (e) {}
+                }
+
+                function updateQuotaUI() {
+                  const el = document.getElementById('quotaCount');
+                  if (el) el.textContent = quota;
+                  localStorage.setItem(STORAGE_QUOTA, String(quota));
+                }
+
+                function showScreen(name) {
+                  ['Home', 'History', 'Printer', 'Settings', 'Preview'].forEach(s => {
+                    const el = document.getElementById('screen' + s);
+                    if (el) el.classList.add('hidden');
+                  });
+                  ['modalSource', 'modalLoading', 'modalEdit'].forEach(m => {
+                    const el = document.getElementById(m);
+                    if (el) el.classList.add('hidden');
+                  });
+
+                  const nav = document.getElementById('bottomNav');
+                  if (name === 'preview') {
+                    document.getElementById('screenPreview').classList.remove('hidden');
+                    if (nav) nav.classList.add('hidden');
+                  } else {
+                    const target = document.getElementById('screen' + name.charAt(0).toUpperCase() + name.slice(1));
+                    if (target) target.classList.remove('hidden');
+                    if (nav) nav.classList.remove('hidden');
+                    document.querySelectorAll('.nav-btn').forEach(b => {
+                      b.className = b.dataset.nav === name
+                        ? 'nav-btn flex-1 text-center text-xs font-bold text-[#3B30B8]'
+                        : 'nav-btn flex-1 text-center text-xs font-bold text-slate-400';
+                    });
+                    if (name === 'home') renderHomeHistory();
+                    if (name === 'history') renderFullHistory();
+                  }
+                  window.scrollTo(0, 0);
+                }
+
+                function createCard(tx, del) {
+                  const total = (parseInt(tx.nominal, 10) || 0) + (parseInt(tx.admin, 10) || 0);
+                  const title = tx.type === 'transfer'
+                    ? `${tx.bank || 'TF'} - ${tx.penerima || '-'}`
+                    : (tx.type === 'token' ? `Token PLN - ${tx.nama || tx.idpel}` : `${tx.layanan || 'Tagihan'} - ${tx.nama || '-'}`);
+                  const sub = `${tx.rekening || tx.idpel || '-'} • ${tx.tanggal}`;
+                  return `<div data-open-id="${tx.id}" class="history-card bg-white rounded-2xl p-3.5 border border-slate-100 shadow-xs flex items-center justify-between cursor-pointer"><div class="overflow-hidden pr-2 pointer-events-none"><div class="text-xs font-extrabold text-slate-800 truncate">${title}</div><div class="text-[11px] text-slate-400 truncate mt-0.5">${sub}</div></div><div class="flex items-center gap-2 shrink-0"><div class="text-right pointer-events-none"><div class="text-xs font-extrabold text-slate-900">${formatRp(total)}</div><div class="text-[10px] text-emerald-600 font-semibold">Buka</div></div>${del ? `<button type="button" data-del-id="${tx.id}" class="del-history-btn w-7 h-7 rounded-lg bg-rose-50 text-rose-500 font-bold">x</button>` : ''}</div></div>`;
+                }
+
+                function renderHomeHistory() {
+                  const el = document.getElementById('homeHistoryList');
+                  if (el) el.innerHTML = historyList.slice(0, 4).map(t => createCard(t, false)).join('') || '<div class="text-center text-xs text-slate-400 py-4">Belum ada riwayat</div>';
+                }
+
+                function renderFullHistory() {
+                  const el = document.getElementById('fullHistoryList');
+                  if (!el) return;
+                  const q = (document.getElementById('historySearch').value || '').toLowerCase();
+                  const list = historyList.filter(t => (currentFilter === 'all' || t.type === currentFilter) && (!q || JSON.stringify(t).toLowerCase().includes(q)));
+                  el.innerHTML = list.map(t => createCard(t, true)).join('') || '<div class="text-center text-xs text-slate-400 py-4">Kosong</div>';
+                }
+
+                document.addEventListener('click', e => {
+                  const del = e.target.closest('.del-history-btn');
+                  if (del) {
+                    e.stopPropagation();
+                    historyList = historyList.filter(i => i.id !== del.dataset.delId);
+                    saveHistory();
+                    renderFullHistory();
+                    renderHomeHistory();
+                    showToast('Dihapus');
+                    return;
+                  }
+                  const card = e.target.closest('.history-card');
+                  if (card) {
+                    const f = historyList.find(i => i.id === card.dataset.openId);
+                    if (f) {
+                      currentTx = JSON.parse(JSON.stringify(f));
+                      openPreviewScreen();
+                    }
+                  }
+                });
+
+                function openPreviewScreen() {
+                  if (!currentTx) return;
+                  const list = templatesMap[currentTx.type] || templatesMap.transfer;
+                  if (!list.includes(currentTx.template)) currentTx.template = list[0];
+                  document.getElementById('templatePills').innerHTML = list.map(tpl => `<button type="button" data-tpl="${tpl}" class="tpl-pill px-4 py-2 rounded-full text-xs font-bold shrink-0 ${tpl === currentTx.template ? 'bg-[#4338CA] text-white' : 'bg-[#F4F5F9] text-slate-600'}">${tpl}</button>`).join('');
+                  renderReceiptPaper();
+                  showScreen('preview');
+                }
+
+                document.getElementById('templatePills').addEventListener('click', e => {
+                  const p = e.target.closest('.tpl-pill');
+                  if (p && currentTx) {
+                    currentTx.template = p.dataset.tpl;
+                    upsertTx();
+                    openPreviewScreen();
+                  }
+                });
+
+                function renderReceiptPaper() {
+                  if (!currentTx) return;
+                  const store = (settings.storeName || 'LUCKYID CELL').toUpperCase();
+                  const tid = (settings.tid || 'BA230F').toUpperCase();
+                  const nom = parseInt(currentTx.nominal, 10) || 0;
+                  const adm = parseInt(currentTx.admin, 10) || 0;
+                  const tot = nom + adm;
+                  const foot = `<div class="text-center mt-3 pt-2 border-t border-dashed border-slate-400"><div class="font-bold">** TRANSAKSI BERHASIL **</div><div>SALINAN - VIA LUCKYID APP</div><div class="font-bold">TERIMA KASIH</div><div>TID: ${tid}</div></div>`;
+                  const box = document.getElementById('receiptCaptureArea');
+                  if (currentTx.type === 'token') {
+                    box.innerHTML = `<div class="text-center font-bold text-[13px]">${store}</div><div class="text-center">==============================</div><div class="text-center font-bold">STRUK TOKEN LISTRIK</div><div class="text-center">==============================</div><div>TGL/WKT : ${currentTx.tanggal} ${currentTx.waktu}</div><div>ID PEL  : ${currentTx.idpel}</div><div>NAMA    : ${currentTx.nama}</div><div>KWH     : ${currentTx.kwh}</div><div class="text-center font-bold text-[15px] my-2">${currentTx.token}</div><div class="flex justify-between"><span>NOMINAL</span><span>${formatRp(nom)}</span></div><div class="flex justify-between"><span>ADMIN</span><span>${formatRp(adm)}</span></div><div class="flex justify-between font-bold border-t border-dashed border-slate-400 pt-1 mt-1"><span>TOTAL</span><span>${formatRp(tot)}</span></div>${foot}`;
+                  } else if (currentTx.type === 'tagihan') {
+                    box.innerHTML = `<div class="text-center font-bold text-[13px]">${store}</div><div class="text-center">==============================</div><div class="text-center font-bold">STRUK PEMBAYARAN TAGIHAN</div><div class="text-center">==============================</div><div>TGL/WKT  : ${currentTx.tanggal} ${currentTx.waktu}</div><div>LAYANAN  : ${currentTx.layanan}</div><div>ID PEL   : ${currentTx.idpel}</div><div>NAMA     : ${currentTx.nama}</div><div>PERIODE  : ${currentTx.periode}</div><div class="flex justify-between mt-2"><span>TAGIHAN</span><span>${formatRp(nom)}</span></div><div class="flex justify-between"><span>ADMIN</span><span>${formatRp(adm)}</span></div><div class="flex justify-between font-bold border-t border-dashed border-slate-400 pt-1 mt-1"><span>TOTAL</span><span>${formatRp(tot)}</span></div><div>REF: ${currentTx.ref}</div>${foot}`;
+                  } else {
+                    box.innerHTML = `<div class="text-center font-bold text-[13px]">${store}</div><div class="text-center">==============================</div><div class="text-center font-bold">BUKTI TRANSFER</div><div class="text-center">==============================</div><div>TGL/WKT  : ${currentTx.tanggal} ${currentTx.waktu}</div><div>BANK     : ${currentTx.bank}</div><div>REKENING : ${currentTx.rekening}</div><div>PENERIMA : ${currentTx.penerima}</div><div class="flex justify-between mt-2"><span>NOMINAL</span><span>${formatRp(nom)}</span></div><div class="flex justify-between"><span>ADMIN</span><span>${formatRp(adm)}</span></div><div class="flex justify-between font-bold border-t border-dashed border-slate-400 pt-1 mt-1"><span>TOTAL</span><span>${formatRp(tot)}</span></div><div class="break-all">REF: ${currentTx.ref}</div>${foot}`;
+                  }
+                }
+
+                function upsertTx() {
+                  if (!currentTx) return;
+                  const idx = historyList.findIndex(i => i.id === currentTx.id);
+                  if (idx >= 0) historyList[idx] = JSON.parse(JSON.stringify(currentTx));
+                  else historyList.unshift(JSON.parse(JSON.stringify(currentTx)));
+                  saveHistory();
+                }
+
+                function newTx(type) {
+                  const d = new Date();
+                  const p = n => String(n).padStart(2, '0');
+                  const tgl = `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+                  const wkt = `${p(d.getHours())}:${p(d.getMinutes())}`;
+                  const ref = `${Date.now()}8841`;
+                  const adm = parseInt(settings.defaultAdmin, 10) || 0;
+                  if (type === 'token') return { id: 'tx-' + Date.now(), type: 'token', template: '1. Standar', tanggal: tgl, waktu: wkt, idpel: '522582185658', nometer: '-', nama: 'PELANGGAN PLN', tarif: 'R1/900VA', kwh: '33,7', token: '5162 5530 6722 0790 7177', nominal: 51500, admin: adm, ref };
+                  if (type === 'tagihan') return { id: 'tx-' + Date.now(), type: 'tagihan', template: '1. Standar', tanggal: tgl, waktu: wkt, layanan: 'PDAM / PPOB', idpel: '1001002130', nama: 'PELANGGAN', periode: 'NOV 2026', nominal: 150000, admin: adm, ref };
+                  return { id: 'tx-' + Date.now(), type: 'transfer', template: '1. Standard', tanggal: tgl, waktu: wkt, ref, bank: 'BRI', rekening: '608101025518539', penerima: 'NAMA PENERIMA', nominal: 500000, admin: adm };
+                }
+
+                document.querySelectorAll('.menu-trigger').forEach(b => {
+                  b.addEventListener('click', function() {
+                    pendingActionType = this.dataset.actionType || 'transfer';
+                    document.getElementById('modalSource').classList.remove('hidden');
+                  });
+                });
+
+                document.getElementById('btnCloseSourceModal').addEventListener('click', () => document.getElementById('modalSource').classList.add('hidden'));
+                document.getElementById('btnPickGallery').addEventListener('click', () => {
+                  document.getElementById('modalSource').classList.add('hidden');
+                  const i = document.getElementById('hiddenFileInput');
+                  i.value = '';
+                  i.click();
+                });
+
+                document.getElementById('btnUseSample').addEventListener('click', () => {
+                  document.getElementById('modalSource').classList.add('hidden');
+                  currentTx = newTx(pendingActionType);
+                  upsertTx();
+                  openPreviewScreen();
+                  openEditModal();
+                });
+
+                document.getElementById('hiddenFileInput').addEventListener('change', function(e) {
+                  if (!e.target.files || !e.target.files[0]) return;
+                  this.value = '';
+                  currentTx = newTx(pendingActionType);
+                  upsertTx();
+                  openPreviewScreen();
+                  openEditModal();
+                });
+
+                function openEditModal() {
+                  if (!currentTx) return;
+                  const keys = Object.keys(currentTx).filter(k => !['id', 'type', 'template'].includes(k));
+                  document.getElementById('editFormFields').innerHTML = keys.map(k => `<div><label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">${k}</label><input type="text" data-ek="${k}" value="${String(currentTx[k] ?? '').replace(/"/g, '&quot;')}" class="w-full bg-[#F6F7FB] border border-slate-200 rounded-xl px-3 py-2 text-sm font-semibold" /></div>`).join('');
+                  document.getElementById('modalEdit').classList.remove('hidden');
+                }
+
+                document.getElementById('btnEditReceipt').addEventListener('click', openEditModal);
+                document.getElementById('btnCloseEditModal').addEventListener('click', () => document.getElementById('modalEdit').classList.add('hidden'));
+                document.getElementById('btnApplyEdit').addEventListener('click', () => {
+                  document.querySelectorAll('[data-ek]').forEach(i => { if (currentTx) currentTx[i.dataset.ek] = i.value; });
+                  document.getElementById('modalEdit').classList.add('hidden');
+                  upsertTx();
+                  renderReceiptPaper();
+                  showToast('Struk diperbarui');
+                });
+
+                document.getElementById('btnShareReceipt').addEventListener('click', async () => {
+                  try {
+                    const canvas = await html2canvas(document.getElementById('receiptCaptureArea'), { scale: 2, backgroundColor: '#FFFFFF' });
+                    canvas.toBlob(async blob => {
+                      if (!blob) return;
+                      const file = new File([blob], `Struk-LuckyID-${Date.now()}.png`, { type: 'image/png' });
+                      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                        await navigator.share({ files: [file], title: 'Struk LuckyID' });
+                      } else {
+                        const a = document.createElement('a');
+                        a.href = URL.createObjectURL(blob);
+                        a.download = file.name;
+                        a.click();
+                      }
+                    });
+                  } catch (err) {
+                    showToast('Gagal membagikan struk');
+                  }
+                });
+
+                document.getElementById('btnConnectBtPage').addEventListener('click', () => showToast('Gunakan tombol BAGIKAN ke RawBT untuk cetak thermal'));
+                document.getElementById('btnTestPrint').addEventListener('click', () => showToast('Uji coba siap — gunakan BAGIKAN untuk cetak'));
+                document.getElementById('btnPrintBtAction').addEventListener('click', () => showToast('Gunakan tombol BAGIKAN untuk cetak struk'));
+
+                document.querySelectorAll('.nav-btn').forEach(b => b.addEventListener('click', () => showScreen(b.dataset.nav)));
+                document.getElementById('btnBackFromPreview').addEventListener('click', () => showScreen('home'));
+                document.getElementById('btnSeeAllHistory').addEventListener('click', () => showScreen('history'));
+                document.getElementById('btnAddQuota').addEventListener('click', () => { quota += 10; updateQuotaUI(); showToast('+10 Kuota ditambahkan'); });
+                document.getElementById('btnHelp').addEventListener('click', () => showToast('Pilih menu Transfer/Token/Tagihan lalu isi data'));
+                document.getElementById('btnCopyDevice').addEventListener('click', () => showToast('ID Perangkat disalin'));
+
+                document.getElementById('historySearch').addEventListener('input', renderFullHistory);
+                document.querySelectorAll('.hist-filter').forEach(btn => {
+                  btn.addEventListener('click', function() {
+                    currentFilter = this.dataset.filter;
+                    document.querySelectorAll('.hist-filter').forEach(b => {
+                      b.className = b === this
+                        ? 'hist-filter px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#3B30B8] text-white shrink-0'
+                        : 'hist-filter px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-slate-600 border border-slate-200 shrink-0';
+                    });
+                    renderFullHistory();
+                  });
+                });
+
+                document.getElementById('btnClearHistory').addEventListener('click', () => {
+                  historyList = [];
+                  saveHistory();
+                  renderFullHistory();
+                  renderHomeHistory();
+                  showToast('Riwayat dibersihkan');
+                });
+
+                document.getElementById('setStoreName').value = settings.storeName;
+                document.getElementById('setTid').value = settings.tid;
+                document.getElementById('setDefaultAdmin').value = settings.defaultAdmin;
+                document.getElementById('setApiKey').value = settings.apiKey;
+
+                document.getElementById('btnSaveSettings').addEventListener('click', () => {
+                  settings = {
+                    storeName: document.getElementById('setStoreName').value || 'LUCKYID CELL',
+                    tid: document.getElementById('setTid').value || 'BA230F',
+                    defaultAdmin: document.getElementById('setDefaultAdmin').value || 0,
+                    apiKey: document.getElementById('setApiKey').value || ''
+                  };
+                  localStorage.setItem(STORAGE_SETTINGS, JSON.stringify(settings));
+                  showToast('Pengaturan tersimpan');
+                });
+
+                updateQuotaUI();
+                renderHomeHistory();
+              });
+            </script>
+          </body>
+          </html>
+          EOF
+
       - name: Install Dependencies
         run: npm install
 

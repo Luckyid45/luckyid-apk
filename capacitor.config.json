@@ -1,0 +1,9 @@
+{
+  "appId": "com.luckyid.printer",
+  "appName": "LuckyID",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  }
+}

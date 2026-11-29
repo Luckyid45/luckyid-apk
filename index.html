@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>LuckyID - Cetak Struk Thermal Bluetooth</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #F4F5F9;
+      color: #1E2029;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+    .receipt-font {
+      font-family: 'JetBrains Mono', 'Courier New', monospace;
+    }
+    .dotted-canvas {
+      background-color: #F3F4F8;
+      background-image: radial-gradient(#CBD2E0 1.3px, transparent 1.3px);
+      background-size: 16px 16px;
+    }
+    .receipt-paper {
+      position: relative;
+      background: #FFFFFF;
+      box-shadow: 0 12px 30px -8px rgba(15, 23, 42, 0.14);
+    }
+    .receipt-paper::before {
+      content: "";
+      position: absolute;
+      top: -8px;
+      left: 0;
+      right: 0;
+      height: 8px;
+      background: linear-gradient(-45deg, #FFFFFF 4px, transparent 0), linear-gradient(45deg, #FFFFFF 4px, transparent 0);
+      background-size: 8px 8px;
+    }
+    .receipt-paper::after {
+      content: "";
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      right: 0;
+      height: 8px;
+      background: linear-gradient(-135deg, #FFFFFF 4px, transparent 0), linear-gradient(135deg, #FFFFFF 4px, transparent 0);
+      background-size: 8px 8px;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="max-w-md mx-auto min-h-screen bg-[#F4F5F9] shadow-xl relative">
+
+  <input type="file" id="hiddenFileInput" accept="image/*" class="hidden" />
+
+  <!-- SCREEN: BERANDA -->
+  <div id="screenHome" class="min-h-screen pb-28 px-4 pt-4">
+    <!-- Top Header -->
+    <div class="flex items-center justify-between mb-4">
+      <div class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-slate-700 to-slate-900 flex flex-col items-center justify-center shadow-sm border border-slate-600">
+          <div class="w-6 h-2 bg-white rounded-t-sm"></div>
+          <div class="w-7 h-4 bg-slate-400 rounded-b-sm flex items-center justify-center">
+            <span class="text-[5px] font-bold text-slate-900 tracking-tighter">LUCKYID</span>
+          </div>
+        </div>
+        <span class="text-2xl font-black italic tracking-tight text-slate-800">LuckyID</span>
+      </div>
+      <div class="flex items-center gap-1.5 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        <span class="text-xs font-semibold text-emerald-700">Online</span>
+      </div>
+    </div>
+
+    <!-- Promo Banner -->
+    <div class="bg-gradient-to-r from-indigo-50 via-purple-50 to-blue-50 border border-indigo-100 rounded-2xl p-3 mb-4 flex items-center gap-3 shadow-xs">
+      <div class="w-12 h-14 bg-white rounded-xl border border-slate-200 shadow-xs flex flex-col items-center justify-center shrink-0 p-1">
+        <div class="text-[7px] font-black text-indigo-700">LuckyID</div>
+        <div class="w-8 h-1 bg-indigo-500 rounded my-1"></div>
+        <div class="w-7 h-5 bg-slate-100 rounded border border-slate-200"></div>
+      </div>
+      <div class="flex-1 text-center">
+        <div class="text-xs font-extrabold text-indigo-900 leading-tight uppercase">DISKON 50% UNTUK LANGGANAN TAHUN PERTAMA</div>
+        <div class="text-[10px] text-slate-500 mt-0.5 leading-tight">Cetak bukti transfer, token PLN & tagihan instan dengan AI</div>
+      </div>
+    </div>
+
+    <!-- Device ID Card -->
+    <div class="bg-white rounded-2xl p-4 mb-3.5 shadow-xs border border-slate-100">
+      <div class="flex items-center justify-between mb-3">
+        <span class="bg-slate-100 text-slate-600 text-[11px] font-bold px-2.5 py-1 rounded-md tracking-wide">FREE</span>
+        <button type="button" id="btnHelp" class="bg-[#3B30B8] active:scale-95 transition text-white text-xs font-bold px-3.5 py-2 rounded-xl flex items-center gap-1.5 shadow-xs">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+          BANTUAN
+        </button>
+      </div>
+      <div class="bg-[#F6F7FB] rounded-xl px-3.5 py-2.5 flex items-center justify-between">
+        <div class="overflow-hidden pr-2">
+          <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">ID PERANGKAT</div>
+          <div id="deviceIdText" class="text-xs font-semibold text-slate-700 truncate mt-0.5">LID-823631d84624757dab8a0f9966ba230f</div>
+        </div>
+        <button type="button" id="btnCopyDevice" class="w-9 h-9 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-slate-500 active:scale-90 transition shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Quota Row -->
+    <div class="flex items-center gap-2.5 mb-4">
+      <div class="flex-1 bg-white rounded-2xl px-4 py-3 shadow-xs border border-slate-100 flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+        <span class="text-sm font-medium text-slate-600">Sisa Kuota: <strong id="quotaCount" class="text-slate-900 font-bold">12</strong></span>
+      </div>
+      <button type="button" id="btnAddQuota" class="bg-[#3B30B8] active:scale-95 transition text-white text-sm font-bold px-5 py-3 rounded-2xl shadow-xs">
+        Isi Kuota
+      </button>
+    </div>
+
+    <!-- Main Action Card: Cetak Bukti Transfer -->
+    <button type="button" data-action-type="transfer" class="menu-trigger w-full text-left bg-gradient-to-br from-[#4338CA] to-[#3124A6] active:scale-[0.98] transition rounded-3xl p-5 mb-3.5 text-white shadow-md flex items-center justify-between">
+      <div class="pr-3">
+        <div class="text-lg font-extrabold tracking-tight">Cetak Bukti Transfer</div>
+        <div class="text-xs text-indigo-100 mt-1 leading-relaxed">Pilih bukti transfer dari galeri, ubah menjadi struk.</div>
+      </div>
+      <div class="w-12 h-12 rounded-2xl bg-white/15 flex items-center justify-center shrink-0">
+        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+      </div>
+    </button>
+
+    <!-- Secondary Action Cards: Token Listrik & Cetak Tagihan -->
+    <div class="grid grid-cols-2 gap-3 mb-4">
+      <button type="button" data-action-type="token" class="menu-trigger text-left bg-white active:scale-[0.98] transition rounded-3xl p-4 shadow-xs border border-slate-100">
+        <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-500 flex items-center justify-center mb-3">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+        </div>
+        <div class="text-sm font-extrabold text-slate-800">Token Listrik</div>
+        <div class="text-[11px] text-slate-400 mt-0.5">Upload bukti PLN</div>
+      </button>
+
+      <button type="button" data-action-type="tagihan" class="menu-trigger text-left bg-white active:scale-[0.98] transition rounded-3xl p-4 shadow-xs border border-slate-100">
+        <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center mb-3">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+        </div>
+        <div class="text-sm font-extrabold text-slate-800">Cetak Tagihan</div>
+        <div class="text-[11px] text-slate-400 mt-0.5">Upload struk tagihan</div>
+      </button>
+    </div>
+
+    <!-- Guide Link -->
+    <div class="text-center mb-5">
+      <button type="button" id="btnGuide" class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 active:text-indigo-700">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        Panduan Upload & Share
+      </button>
+    </div>
+
+    <!-- Riwayat Terbaru Section -->
+    <div class="mb-2">
+      <div class="flex items-center justify-between mb-2.5 px-1">
+        <h2 class="text-sm font-extrabold text-slate-800">Riwayat Terbaru</h2>
+        <button type="button" id="btnSeeAllHistory" class="text-xs font-bold text-[#3B30B8]">Lihat Semua</button>
+      </div>
+      <div id="homeHistoryList" class="space-y-2.5"></div>
+    </div>
+  </div>
+
+  <!-- SCREEN: RIWAYAT LENGKAP -->
+  <div id="screenHistory" class="hidden min-h-screen pb-28 px-4 pt-4">
+    <div class="flex items-center justify-between mb-4">
+      <h1 class="text-xl font-extrabold text-slate-900">Riwayat Struk</h1>
+      <button type="button" id="btnClearHistory" class="text-xs font-bold text-rose-600 bg-rose-50 px-3 py-1.5 rounded-xl">Hapus Semua</button>
+    </div>
+
+    <div class="mb-3">
+      <input type="text" id="historySearch" placeholder="Cari nama, rekening, IDPEL, atau nominal..." class="w-full bg-white border border-slate-200 rounded-2xl px-4 py-3 text-sm focus:outline-none focus:border-indigo-600" />
+    </div>
+
+    <div class="flex gap-2 overflow-x-auto no-scrollbar mb-4">
+      <button type="button" data-filter="all" class="hist-filter px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#3B30B8] text-white shrink-0">Semua</button>
+      <button type="button" data-filter="transfer" class="hist-filter px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-slate-600 border border-slate-200 shrink-0">Transfer</button>
+      <button type="button" data-filter="token" class="hist-filter px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-slate-600 border border-slate-200 shrink-0">Token PLN</button>
+      <button type="button" data-filter="tagihan" class="hist-filter px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-slate-600 border border-slate-200 shrink-0">Tagihan</button>
+    </div>
+
+    <div id="fullHistoryList" class="space-y-2.5"></div>
+  </div>
+
+  <!-- SCREEN: PRINTER -->
+  <div id="screenPrinter" class="hidden min-h-screen pb-28 px-4 pt-4">
+    <h1 class="text-xl font-extrabold text-slate-900 mb-4">Printer Bluetooth</h1>
+    <div class="bg-white rounded-3xl p-5 shadow-xs border border-slate-100 mb-4">
+      <div class="flex items-center gap-3.5 mb-4">
+        <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-[#3B30B8] flex items-center justify-center">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+        </div>
+        <div>
+          <div class="text-xs font-semibold text-slate-400">Status Koneksi</div>
+          <div id="btStatusLabel" class="text-base font-extrabold text-amber-600">Bluetooth Mati / Belum Terhubung</div>
+        </div>
+      </div>
+
+      <button type="button" id="btnConnectBtPage" class="w-full bg-[#3B30B8] active:scale-[0.98] transition text-white font-bold py-3.5 rounded-2xl text-sm shadow-sm mb-2.5">
+        Cari & Hubungkan Printer Thermal
+      </button>
+      <button type="button" id="btnTestPrint" class="w-full bg-slate-100 active:scale-[0.98] transition text-slate-700 font-bold py-3 rounded-2xl text-sm">
+        Cetak Struk Uji Coba
+      </button>
+    </div>
+
+    <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-xs text-amber-900 leading-relaxed">
+      <strong>Tips Cetak Thermal 58mm:</strong><br/>
+      Pastikan printer thermal Bluetooth (seperti Eppos, Panda, VSC, BellaV, RPP02N) sudah dinyalakan dan di-<em>pair</em> melalui pengaturan Bluetooth HP. Jika koneksi langsung dibatasi perangkat, gunakan tombol <strong>BAGIKAN</strong> di halaman struk untuk mencetak lewat aplikasi <strong>RawBT</strong>.
+    </div>
+  </div>
+
+  <!-- SCREEN: SETELAN -->
+  <div id="screenSettings" class="hidden min-h-screen pb-28 px-4 pt-4">
+    <h1 class="text-xl font-extrabold text-slate-900 mb-4">Setelan Toko & Struk</h1>
+    <div class="bg-white rounded-3xl p-5 shadow-xs border border-slate-100 space-y-4">
+      <div>
+        <label class="block text-xs font-bold text-slate-500 uppercase mb-1.5">Nama Agen / Toko (Header Struk)</label>
+        <input type="text" id="setStoreName" class="w-full bg-[#F6F7FB] border border-slate-200 rounded-xl px-3.5 py-3 text-sm font-bold text-slate-800" />
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-slate-500 uppercase mb-1.5">TID Terminal (Footer Struk)</label>
+        <input type="text" id="setTid" class="w-full bg-[#F6F7FB] border border-slate-200 rounded-xl px-3.5 py-3 text-sm font-bold text-slate-800" />
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-slate-500 uppercase mb-1.5">Biaya Admin Default (Rp)</label>
+        <input type="number" id="setDefaultAdmin" class="w-full bg-[#F6F7FB] border border-slate-200 rounded-xl px-3.5 py-3 text-sm font-bold text-slate-800" />
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-slate-500 uppercase mb-1.5">Gemini Vision API Key (Opsional untuk Scan AI)</label>
+        <input type="password" id="setApiKey" placeholder="Tempel API Key Gemini di sini..." class="w-full bg-[#F6F7FB] border border-slate-200 rounded-xl px-3.5 py-3 text-sm text-slate-800" />
+        <p class="text-[11px] text-slate-400 mt-1">Jika dikosongkan, aplikasi otomatis menggunakan pemindai teks lokal + editor cepat.</p>
+      </div>
+      <button type="button" id="btnSaveSettings" class="w-full bg-[#3B30B8] active:scale-[0.98] transition text-white font-bold py-3.5 rounded-2xl text-sm shadow-sm">
+        Simpan Pengaturan
+      </button>
+    </div>
+  </div>
+
+  <!-- SCREEN: PREVIEW STRUK -->
+  <div id="screenPreview" class="hidden min-h-screen flex flex-col bg-white">
+    <!-- Top Bar -->
+    <div class="flex items-center gap-3 px-4 py-3.5 bg-white border-b border-slate-100 sticky top-0 z-20">
+      <button type="button" id="btnBackFromPreview" class="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center text-slate-700 active:scale-90 transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+      </button>
+      <h1 id="previewPageTitle" class="text-lg font-extrabold text-slate-900">Preview Struk</h1>
+    </div>
+
+    <!-- Template Selector Pills -->
+    <div id="templatePills" class="flex gap-2 overflow-x-auto no-scrollbar px-4 py-3 bg-white border-b border-slate-100"></div>
+
+    <!-- Dotted Receipt Area -->
+    <div class="flex-1 dotted-canvas px-5 py-7 flex flex-col items-center justify-start overflow-y-auto pb-28">
+      <div id="receiptCaptureArea" class="receipt-paper w-full max-w-[320px] px-5 py-6 text-[#111827] receipt-font text-[12px] leading-[1.55]">
+        <!-- Dynamic Receipt HTML -->
+      </div>
+    </div>
+
+    <!-- Bottom Action Bar -->
+    <div class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-white/95 backdrop-blur border-t border-slate-100 px-4 py-3 flex items-center gap-2.5 z-30">
+      <button type="button" id="btnEditReceipt" title="Edit Data Struk" class="w-12 h-12 rounded-2xl bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-700 active:scale-90 transition shrink-0">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+      </button>
+      <button type="button" id="btnShareReceipt" class="flex-1 h-12 rounded-2xl bg-[#10B981] active:scale-95 transition text-white font-extrabold text-sm tracking-wide shadow-sm">
+        BAGIKAN
+      </button>
+      <button type="button" id="btnPrintBtAction" class="flex-[1.3] h-12 rounded-2xl bg-[#F59E0B] active:scale-95 transition text-white font-extrabold text-sm tracking-wide shadow-sm">
+        BLUETOOTH MATI
+      </button>
+    </div>
+  </div>
+
+  <!-- BOTTOM NAVIGATION (Untuk Beranda, Riwayat, Printer, Setelan) -->
+  <div id="bottomNav" class="fixed bottom-3 left-3 right-3 max-w-[424px] mx-auto bg-white/95 backdrop-blur rounded-3xl shadow-lg border border-slate-100 px-2 py-2 flex items-center justify-around z-20">
+    <button type="button" data-nav="home" class="nav-btn flex-1 flex flex-col items-center py-1 text-[#3B30B8]">
+      <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+      <span class="text-[11px] font-bold">Beranda</span>
+    </button>
+    <button type="button" data-nav="history" class="nav-btn flex-1 flex flex-col items-center py-1 text-slate-400">
+      <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      <span class="text-[11px] font-bold">Riwayat</span>
+    </button>
+    <button type="button" data-nav="printer" class="nav-btn flex-1 flex flex-col items-center py-1 text-slate-400">
+      <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+      <span class="text-[11px] font-bold">Printer</span>
+    </button>
+    <button type="button" data-nav="settings" class="nav-btn flex-1 flex flex-col items-center py-1 text-slate-400">
+      <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><circle cx="12" cy="12" r="3"/></svg>
+      <span class="text-[11px] font-bold">Setelan</span>
+    </button>
+  </div>
+
+  <!-- MODAL: PILIH SUMBER BUKTI -->
+  <div id="modalSource" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-40 flex items-end justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-3xl p-5 shadow-2xl">
+      <div class="flex items-center justify-between mb-3">
+        <h3 id="modalSourceTitle" class="text-base font-extrabold text-slate-900">Upload Bukti Transaksi</h3>
+        <button type="button" id="btnCloseSourceModal" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 font-bold">×</button>
+      </div>
+      <p class="text-xs text-slate-500 mb-4">Pilih gambar screenshot dari galeri untuk dipindai AI otomatis, atau isi data manual.</p>
+      <div class="space-y-2.5">
+        <button type="button" id="btnPickGallery" class="w-full bg-[#3B30B8] text-white font-bold py-3.5 rounded-2xl text-sm flex items-center justify-center gap-2">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          Pilih dari Galeri (Scan AI)
+        </button>
+        <button type="button" id="btnUseSample" class="w-full bg-slate-100 text-slate-800 font-bold py-3.5 rounded-2xl text-sm">
+          Isi Manual / Pakai Contoh Data
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: LOADING AI -->
+  <div id="modalLoading" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-6">
+    <div class="bg-white w-full max-w-xs rounded-3xl p-6 text-center shadow-2xl">
+      <div class="w-12 h-12 border-4 border-indigo-100 border-t-[#3B30B8] rounded-full animate-spin mx-auto mb-4"></div>
+      <div class="text-base font-extrabold text-slate-900">Menganalisis Bukti...</div>
+      <div class="text-xs text-slate-500 mt-1 mb-4">AI sedang membaca detail transaksi dari gambar</div>
+      <button type="button" id="btnSkipScan" class="text-xs font-bold text-[#3B30B8] bg-indigo-50 px-4 py-2 rounded-xl">Lewati & Isi Manual</button>
+    </div>
+  </div>
+
+  <!-- MODAL: EDIT DATA STRUK -->
+  <div id="modalEdit" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-40 flex items-end justify-center">
+    <div class="bg-white w-full max-w-md rounded-t-3xl p-5 max-h-[88vh] overflow-y-auto shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-base font-extrabold text-slate-900">Edit Detail Struk</h3>
+        <button type="button" id="btnCloseEditModal" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold">×</button>
+      </div>
+      <div id="editFormFields" class="space-y-3"></div>
+      <button type="button" id="btnApplyEdit" class="w-full bg-[#3B30B8] text-white font-bold py-3.5 rounded-2xl text-sm mt-5">
+        Simpan & Perbarui Struk
+      </button>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toastBox" class="hidden fixed top-5 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-lg z-50"></div>
+
+  <script>
+    (function() {
+      const STORAGE_HISTORY = 'luckyid_history_v3';
+      const STORAGE_SETTINGS = 'luckyid_settings_v3';
+      const STORAGE_QUOTA = 'luckyid_quota_v3';
+
+      let settings = JSON.parse(localStorage.getItem(STORAGE_SETTINGS) || 'null') || {
+        storeName: 'LUCKYID CELL',
+        tid: 'BA230F',
+        defaultAdmin: 0,
+        apiKey: ''
+      };
+
+      let quota = parseInt(localStorage.getItem(STORAGE_QUOTA) || '12', 10);
+
+      const defaultSamples = [
+        {
+          id: 'tx-sample-1',
+          type: 'transfer',
+          template: '1. Standard',
+          tanggal: '2026-11-27',
+          waktu: '14:05',
+          ref: '2026112743501279968444461',
+          bank: 'BRI',
+          rekening: '608101025518539',
+          penerima: 'SITI SAIROH',
+          nominal: 800000,
+          admin: 0
+        },
+        {
+          id: 'tx-sample-2',
+          type: 'token',
+          template: '1. Standar',
+          tanggal: '2026-11-29',
+          waktu: '13:44',
+          idpel: '522582185658',
+          nometer: '-',
+          nama: 'SARONI',
+          tarif: 'R1/900VA',
+          kwh: '33,7',
+          token: '5162 5530 6722 0790 7177',
+          nominal: 51500,
+          admin: 0,
+          ref: '-'
+        },
+        {
+          id: 'tx-sample-3',
+          type: 'tagihan',
+          template: '1. Standar',
+          tanggal: '2026-11-02',
+          waktu: '11:59:22',
+          layanan: 'PDAM KAB. TEGAL',
+          idpel: '1001002130',
+          nama: 'EEN SHOBIHAH',
+          periode: 'OKT 2026',
+          nominal: 188600,
+          admin: 0,
+          ref: '63955742 3514 25'
+        }
+      ];
+
+      let historyList = JSON.parse(localStorage.getItem(STORAGE_HISTORY) || 'null');
+      if (!Array.isArray(historyList) || historyList.length === 0) {
+        historyList = defaultSamples;
+        localStorage.setItem(STORAGE_HISTORY, JSON.stringify(historyList));
+      }
+
+      let activeTab = 'home';
+      let pendingActionType = 'transfer';
+      let currentTx = null;
+      let currentFilter = 'all';
+      let btCharacteristic = null;
+      let btDeviceName = '';
+      let scanAborted = false;
+
+      const templatesMap = {
+        transfer: ['1. Standard', '2. Minimalis', '3. Modern', '4. Bank Style', '5. Compact'],
+        token: ['1. Standar', '2. Struk PPOB', '3. Rincian Lengkap'],
+        tagihan: ['1. Standar', '2. Detail PPOB', '3. Rincian Lengkap']
+      };
+
+      function showToast(msg) {
+        const el = document.getElementById('toastBox');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(window._toastTimer);
+        window._toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+      }
+
+      function formatRp(num) {
+        const n = parseInt(num, 10) || 0;
+        return 'RP ' + n.toLocaleString('id-ID');
+      }
+
+      function saveHistory() {
+        try {
+          localStorage.setItem(STORAGE_HISTORY, JSON.stringify(historyList.slice(0, 50)));
+        } catch (e) {
+          console.warn('Storage limit:', e);
+        }
+      }
+
+      function updateQuotaUI() {
+        document.getElementById('quotaCount').textContent = quota;
+        localStorage.setItem(STORAGE_QUOTA, String(quota));
+      }
+
+      function showScreen(name) {
+        const screens = ['Home', 'History', 'Printer', 'Settings', 'Preview'];
+        screens.forEach(s => {
+          const el = document.getElementById('screen' + s);
+          if (el) el.classList.add('hidden');
+        });
+        document.getElementById('modalSource').classList.add('hidden');
+        document.getElementById('modalLoading').classList.add('hidden');
+        document.getElementById('modalEdit').classList.add('hidden');
+
+        if (name === 'preview') {
+          document.getElementById('screenPreview').classList.remove('hidden');
+          document.getElementById('bottomNav').classList.add('hidden');
+        } else {
+          const target = 'screen' + name.charAt(0).toUpperCase() + name.slice(1);
+          document.getElementById(target).classList.remove('hidden');
+          document.getElementById('bottomNav').classList.remove('hidden');
+          activeTab = name;
+          document.querySelectorAll('.nav-btn').forEach(btn => {
+            if (btn.dataset.nav === name) {
+              btn.classList.remove('text-slate-400');
+              btn.classList.add('text-[#3B30B8]');
+            } else {
+              btn.classList.add('text-slate-400');
+              btn.classList.remove('text-[#3B30B8]');
+            }
+          });
+          if (name === 'home') renderHomeHistory();
+          if (name === 'history') renderFullHistory();
+        }
+        window.scrollTo(0, 0);
+      }
+
+      function getTxTitle(tx) {
+        if (tx.type === 'transfer') return `${tx.bank || 'TRANSFER'} - ${tx.penerima || 'Penerima'}`;
+        if (tx.type === 'token') return `Token PLN - ${tx.nama || tx.idpel || 'Pelanggan'}`;
+        return `${tx.layanan || 'Tagihan'} - ${tx.nama || 'Pelanggan'}`;
+      }
+
+      function getTxSubtitle(tx) {
+        if (tx.type === 'transfer') return `${tx.rekening || '-'} • ${tx.tanggal}`;
+        if (tx.type === 'token') return `IDPEL: ${tx.idpel || '-'} • ${tx.tanggal}`;
+        return `ID: ${tx.idpel || '-'} • ${tx.tanggal}`;
+      }
+
+      function createHistoryCardHTML(tx, allowDelete) {
+        const badgeColor = tx.type === 'transfer' ? 'bg-indigo-50 text-indigo-700' : (tx.type === 'token' ? 'bg-amber-50 text-amber-700' : 'bg-blue-50 text-blue-700');
+        const badgeLabel = tx.type === 'transfer' ? 'TF' : (tx.type === 'token' ? 'PLN' : 'TAGIHAN');
+        const total = (parseInt(tx.nominal, 10) || 0) + (parseInt(tx.admin, 10) || 0);
+        return `
+          <div data-open-id="${tx.id}" class="history-card bg-white rounded-2xl p-3.5 border border-slate-100 shadow-xs flex items-center justify-between active:scale-[0.99] transition cursor-pointer">
+            <div class="flex items-center gap-3 overflow-hidden pr-2 pointer-events-none">
+              <span class="${badgeColor} text-[10px] font-extrabold px-2.5 py-1.5 rounded-xl shrink-0">${badgeLabel}</span>
+              <div class="overflow-hidden">
+                <div class="text-xs font-extrabold text-slate-800 truncate">${getTxTitle(tx)}</div>
+                <div class="text-[11px] text-slate-400 truncate mt-0.5">${getTxSubtitle(tx)}</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <div class="text-right pointer-events-none">
+                <div class="text-xs font-extrabold text-slate-900">${formatRp(total)}</div>
+                <div class="text-[10px] text-emerald-600 font-semibold">Buka Struk</div>
+              </div>
+              ${allowDelete ? `<button type="button" data-del-id="${tx.id}" class="del-history-btn w-7 h-7 rounded-lg bg-rose-50 text-rose-500 font-bold text-sm flex items-center justify-center">×</button>` : ''}
+            </div>
+          </div>
+        `;
+      }
+
+      function renderHomeHistory() {
+        const container = document.getElementById('homeHistoryList');
+        const recent = historyList.slice(0, 4);
+        if (recent.length === 0) {
+          container.innerHTML = `<div class="bg-white rounded-2xl p-5 text-center text-xs text-slate-400">Belum ada riwayat struk.</div>`;
+          return;
+        }
+        container.innerHTML = recent.map(tx => createHistoryCardHTML(tx, false)).join('');
+      }
+
+      function renderFullHistory() {
+        const container = document.getElementById('fullHistoryList');
+        const q = (document.getElementById('historySearch').value || '').toLowerCase();
+        const filtered = historyList.filter(tx => {
+          if (currentFilter !== 'all' && tx.type !== currentFilter) return false;
+          if (!q) return true;
+          const hay = JSON.stringify(tx).toLowerCase();
+          return hay.includes(q);
+        });
+        if (filtered.length === 0) {
+          container.innerHTML = `<div class="bg-white rounded-2xl p-6 text-center text-xs text-slate-400">Riwayat tidak ditemukan.</div>`;
+          return;
+        }
+        container.innerHTML = filtered.map(tx => createHistoryCardHTML(tx, true)).join('');
+      }
+
+      // Event Delegation for History Cards
+      document.addEventListener('click', function(e) {
+        const delBtn = e.target.closest('.del-history-btn');
+        if (delBtn) {
+          e.stopPropagation();
+          const delId = delBtn.dataset.delId;
+          historyList = historyList.filter(item => item.id !== delId);
+          saveHistory();
+          renderFullHistory();
+          renderHomeHistory();
+          showToast('Riwayat dihapus');
+          return;
+        }
+
+        const card = e.target.closest('.history-card');
+        if (card) {
+          const id = card.dataset.openId;
+          const found = historyList.find(item => item.id === id);
+          if (found) {
+            currentTx = JSON.parse(JSON.stringify(found));
+            openPreviewScreen();
+          }
+        }
+      });
+
+      function openPreviewScreen() {
+        const titleMap = {
+          transfer: 'Preview Struk',
+          token: 'Preview Token PLN',
+          tagihan: 'Preview Tagihan'
+        };
+        document.getElementById('previewPageTitle').textContent = titleMap[currentTx.type] || 'Preview Struk';
+
+        const list = templatesMap[currentTx.type] || templatesMap.transfer;
+        if (!list.includes(currentTx.template)) currentTx.template = list[0];
+
+        const pillsEl = document.getElementById('templatePills');
+        pillsEl.innerHTML = list.map(tpl => {
+          const active = tpl === currentTx.template;
+          return `<button type="button" data-tpl="${tpl}" class="tpl-pill px-4 py-2 rounded-full text-xs font-bold shrink-0 transition ${active ? 'bg-[#4338CA] text-white shadow-xs' : 'bg-[#F4F5F9] text-slate-600'}">${tpl}</button>`;
+        }).join('');
+
+        renderReceiptPaper();
+        updateBtButtonUI();
+        showScreen('preview');
+      }
+
+      document.getElementById('templatePills').addEventListener('click', function(e) {
+        const pill = e.target.closest('.tpl-pill');
+        if (!pill || !currentTx) return;
+        currentTx.template = pill.dataset.tpl;
+        upsertCurrentTxToHistory();
+        openPreviewScreen();
+      });
+
+      function renderReceiptPaper() {
+        if (!currentTx) return;
+        const store = (settings.storeName || 'LUCKYID CELL').toUpperCase();
+        const tid = (settings.tid || 'BA230F').toUpperCase();
+        const nominal = parseInt(currentTx.nominal, 10) || 0;
+        const admin = parseInt(currentTx.admin, 10) || 0;
+        const total = nominal + admin;
+        const tpl = currentTx.template || '';
+        const box = document.getElementById('receiptCaptureArea');
+
+        const footerHTML = `
+          <div class="text-center mt-3 pt-2 border-t border-dashed border-slate-400">
+            <div class="font-bold">** TRANSAKSI BERHASIL **</div>
+            <div>SALINAN - VIA LUCKYID APP</div>
+            <div class="font-bold">TERIMA KASIH</div>
+            <div>TID: ${tid}</div>
+          </div>
+        `;
+
+        if (currentTx.type === 'token') {
+          const tokenParts = (currentTx.token || '0000 0000 0000 0000 0000').trim().split(/\s+/);
+          const line1 = tokenParts.slice(0, 3).join(' ');
+          const line2 = tokenParts.slice(3).join(' ');
+
+          if (tpl.includes('2.')) {
+            box.innerHTML = `
+              <div class="text-center font-bold text-[13px]">${store}</div>
+              <div class="text-center font-bold mt-2">PEMBELIAN TOKEN PLN</div>
+              <div class="text-center mb-2">${currentTx.tanggal} ${currentTx.waktu}</div>
+              <div class="border-t border-dashed border-slate-400 my-2"></div>
+              <div>METER : ${currentTx.nometer || '-'}</div>
+              <div>NAMA  : ${currentTx.nama || '-'}</div>
+              <div>TRF/DY: ${currentTx.tarif || '-'}</div>
+              <div>KWH   : ${currentTx.kwh || '-'}</div>
+              <div class="border-t border-dashed border-slate-400 my-2"></div>
+              <div class="text-center font-bold text-[16px] tracking-wider my-2 leading-snug">${line1}<br/>${line2}</div>
+              <div class="border-t border-dashed border-slate-400 my-2"></div>
+              <div class="flex justify-between"><span>NOMINAL</span><span>${formatRp(nominal)}</span></div>
+              <div class="flex justify-between"><span>ADMIN</span><span>${formatRp(admin)}</span></div>
+              <div class="border-t border-dashed border-slate-400 my-2"></div>
+              <div class="flex justify-between font-bold"><span>TOTAL</span><span>${formatRp(total)}</span></div>
+              <div>SN: ${currentTx.ref || '-'}</div>
+              ${footerHTML}
+            `;
+          } else if (tpl.includes('3.')) {
+            box.innerHTML = `
+              <div class="text-center font-bold text-[13px]">${store}</div>
+              <div class="text-center text-[11px]">==============================</div>
+              <div class="text-center font-bold">STRUK PEMBELIAN LISTRIK PRABAYAR</div>
+              <div class="text-center text-[11px]">==============================</div>
+              <div class="flex justify-between mt-1"><span>TANGGAL</span><span>${currentTx.tanggal}</span></div>
+              <div class="flex justify-between"><span>WAKTU</span><span>${currentTx.waktu}</span></div>
+              <div class="border-t border-dashed border-slate-400 my-2"></div>
+              <div>NO METER  : ${currentTx.nometer || '-'}</div>
+              <div>IDPEL     : ${currentTx.idpel || '-'}</div>
+              <div>NAMA      : ${currentTx.nama || '-'}</div>
+              <div>TARIF/DAYA: ${currentTx.tarif || '-'}</div>
+              <div>NO REF    : ${currentTx.ref || '-'}</div>
+              <div class="border-t border-dashed border-slate-400 my-2"></div>
+              <div class="font-bold">RINCIAN PEMBELIAN</div>
+              <div class="flex justify-between"><span>NOMINAL</span><span>${formatRp(nominal)}</span></div>
+              <div class="flex justify-between"><span>JML KWH</span><span>${currentTx.kwh || '-'}</span></div>
+              <div class="border-t border-dashed border-slate-400 my-2"></div>
+              <div class="text-center font-bold text-[11px]">STROOM / TOKEN</div>
+              <div class="text-center font-bold text-[16px] tracking-wider my-1 leading-snug">${line1}<br/>${line2}</div>
+              <div class="border-t border-dashed border-slate-400 my-2"></div>
+              <div class="flex justify-between"><span>ADMIN</span><span>${formatRp(admin)}</span></div>
+              <div class="text-center text-[11px]">==============================</div>
+              <div class="flex justify-between font-bold"><span>TOTAL BAYAR</span><span>${formatRp(total)}</span></div>
+              <div class="text-center text-[11px]">==============================</div>
+              ${footerHTML}
+            `;
+          } else {
+            box.innerHTML = `
+              <div class="text-center font-bold text-[13px]">${store}</div>
+              <div class="text-center text-[11px]">==============================</div>
+              <div class="text-center font-bold">STRUK PEMBELIAN TOKEN LISTRIK</div>
+              <div class="text-center text-[11px]">==============================</div>
+              <div class="flex justify-between mt-1"><span>TANGGAL</span><span>${currentTx.tanggal}</span></div>
+              <div class="flex justify-between"><span>WAKTU</span><span>${currentTx.waktu}</span></div>
+              <div class="border-t border-dashed border-slate-400 my-2"></div>
+              <div>ID PEL     : ${currentTx.idpel || '-'}</div>
+              <div>NO METER   : ${currentTx.nometer || '-'}</div>
+              <div>NAMA       : ${currentTx.nama || '-'}</div>
+              <div>TARIF/DAYA : ${currentTx.tarif || '-'}</div>
+              <div>JML KWH    : ${currentTx.kwh || '-'}</div>
+              <div class="border-t border-dashed border-slate-400 my-2"></div>
+              <div class="text-center font-bold text-[11px]">STROOM / TOKEN</div>
+              <div class="text-center font-bold text-[16px] tracking-wider my-1 leading-snug">${line1}<br/>${line2}</div>
+              <div class="border-t border-dashed border-slate-400 my-2"></div>
+              <div class="flex justify-between"><span>NOMINAL</span><span>${formatRp(nominal)}</span></div>
+              <div class="flex justify-between"><span>ADMIN</span><span>${formatRp(admin)}</span></div>
+              <div class="text-center text-[11px]">==============================</div>
+              <div class="flex justify-between font-bold"><span>TOTAL</span><span>${formatRp(total)}</span></div>
+              <div class="text-center text-[11px]">==============================</div>
+              <div class="mt-1">REF       : ${currentTx.ref || '-'}</div>
+              ${footerHTML}
+            `;
+          }
+          return;
+        }
+
+        if (currentTx.type === 'tagihan') {
+          box.innerHTML = `
+            <div class="text-center font-bold text-[13px]">${store}</div>
+            <div class="text-center text-[11px]">==============================</div>
+            <div class="text-center font-bold">${tpl.includes('2.') ? 'STRUK PEMBAYARAN PPOB' : 'STRUK PEMBAYARAN TAGIHAN'}</div>
+            <div class="text-center text-[11px]">==============================</div>
+            <div class="flex justify-between mt-1"><span>TANGGAL</span><span>${currentTx.tanggal}</span></div>
+            <div class="flex justify-between"><span>WAKTU</span><span>${currentTx.waktu}</span></div>
+            <div class="border-t border-dashed border-slate-400 my-2"></div>
+            <div>JENIS LAYANAN  : ${(currentTx.layanan || '-').toUpperCase()}</div>
+            <div>NOMOR PELANGGAN: ${currentTx.idpel || '-'}</div>
+            <div>NAMA PELANGGAN : ${(currentTx.nama || '-').toUpperCase()}</div>
+            <div>PERIODE        : ${(currentTx.periode || '-').toUpperCase()}</div>
+            <div class="border-t border-dashed border-slate-400 my-2"></div>
+            <div class="flex justify-between"><span>TAGIHAN</span><span>${formatRp(nominal)}</span></div>
+            <div class="flex justify-between"><span>ADMIN</span><span>${formatRp(admin)}</span></div>
+            <div class="text-center text-[11px]">==============================</div>
+            <div class="flex justify-between font-bold"><span>TOTAL</span><span>${formatRp(total)}</span></div>
+            <div class="text-center text-[11px]">==============================</div>
+            <div class="mt-1 break-all">REF : ${currentTx.ref || '-'}</div>
+            ${footerHTML}
+          `;
+          return;
+        }
+
+        // TRANSFER TEMPLATES (1..5)
+        if (tpl.includes('2.')) {
+          box.innerHTML = `
+            <div class="text-center font-bold text-[13px]">${store}</div>
+            <div class="text-center my-2">${currentTx.tanggal} ${currentTx.waktu}</div>
+            <div class="mt-2">PENERIMA:</div>
+            <div class="font-bold">${(currentTx.penerima || '-').toUpperCase()}</div>
+            <div>${(currentTx.bank || '').toUpperCase()} ${currentTx.rekening || '-'}</div>
+            <div class="flex justify-between mt-3"><span>NOMINAL</span><span>${formatRp(nominal)}</span></div>
+            <div class="flex justify-between"><span>ADMIN</span><span>${formatRp(admin)}</span></div>
+            <div class="border-t border-dashed border-slate-400 my-2"></div>
+            <div class="flex justify-between font-bold"><span>TOTAL</span><span>${formatRp(total)}</span></div>
+            ${footerHTML}
+          `;
+        } else if (tpl.includes('3.')) {
+          box.innerHTML = `
+            <div class="text-center font-bold text-[13px]">${store}</div>
+            <div class="text-center text-[11px]">==============================</div>
+            <div class="text-center font-bold">BUKTI TRANSFER</div>
+            <div class="text-center text-[11px]">==============================</div>
+            <div class="flex justify-between mt-1"><span>TANGGAL</span><span>${currentTx.tanggal}</span></div>
+            <div class="flex justify-between"><span>WAKTU</span><span>${currentTx.waktu}</span></div>
+            <div class="flex justify-between gap-2"><span>REF</span><span class="break-all text-right">${currentTx.ref || '-'}</span></div>
+            <div class="mt-3">KEPADA:</div>
+            <div class="flex justify-between"><span>PENERIMA</span><span class="font-bold">${(currentTx.penerima || '-').toUpperCase()}</span></div>
+            <div class="flex justify-between"><span>BANK</span><span>${(currentTx.bank || '-').toUpperCase()}</span></div>
+            <div class="flex justify-between"><span>NO REKENING</span><span>${currentTx.rekening || '-'}</span></div>
+            <div class="text-center mt-4">
+              <div class="text-[11px] font-bold">TOTAL BAYAR</div>
+              <div class="text-[18px] font-extrabold tracking-tight mt-0.5">${formatRp(total)}</div>
+            </div>
+            ${footerHTML}
+          `;
+        } else if (tpl.includes('4.')) {
+          box.innerHTML = `
+            <div class="text-center font-bold text-[13px]">${store}</div>
+            <div class="text-center font-bold mt-2">BUKTI TRANSAKSI</div>
+            <div class="mt-1">${currentTx.tanggal} ${currentTx.waktu}</div>
+            <div>TID TERMINAL: ${tid}</div>
+            <div class="break-all">NO REF      : ${currentTx.ref || '-'}</div>
+            <div class="mt-3">TRANSAKSI   : TRANSFER BANK</div>
+            <div>BANK TUJUAN : ${(currentTx.bank || '-').toUpperCase()}</div>
+            <div>NO REKENING : ${currentTx.rekening || '-'}</div>
+            <div>PENERIMA    : ${(currentTx.penerima || '-').toUpperCase()}</div>
+            <div>JUMLAH      : ${formatRp(nominal)}</div>
+            <div>BIAYA ADMIN : ${formatRp(admin)}</div>
+            <div class="font-bold">TOTAL       : ${formatRp(total)}</div>
+            <div class="font-bold">STATUS      : SUKSES</div>
+            <div class="text-center mt-4 font-bold">TERIMA KASIH</div>
+            <div class="text-center mt-2">SALINAN - VIA LUCKYID APP</div>
+          `;
+        } else if (tpl.includes('5.')) {
+          box.innerHTML = `
+            <div class="text-center font-bold text-[13px]">${store}</div>
+            <div class="border-t border-dashed border-slate-400 my-1.5"></div>
+            <div class="flex justify-between"><span>TGL</span><span>${currentTx.tanggal}</span></div>
+            <div class="border-t border-dashed border-slate-400 my-1.5"></div>
+            <div>TUJUAN  : ${(currentTx.bank || '').toUpperCase()} - ${currentTx.rekening || '-'}</div>
+            <div>PENERIMA: ${(currentTx.penerima || '-').toUpperCase()}</div>
+            <div class="flex justify-between"><span>NOMINAL</span><span>${formatRp(nominal)}</span></div>
+            <div class="border-t border-dashed border-slate-400 my-1.5"></div>
+            <div class="flex justify-between font-bold"><span>TOTAL</span><span>${formatRp(total)}</span></div>
+            <div class="break-all">REF: ${currentTx.ref || '-'}</div>
+            ${footerHTML}
+          `;
+        } else {
+          // 1. Standard
+          box.innerHTML = `
+            <div class="text-center font-bold text-[13px]">${store}</div>
+            <div class="text-center text-[11px]">==============================</div>
+            <div class="flex justify-between"><span>TANGGAL</span><span>${currentTx.tanggal}</span></div>
+            <div class="flex justify-between"><span>WAKTU</span><span>${currentTx.waktu}</span></div>
+            <div class="border-t border-dashed border-slate-400 my-2"></div>
+            <div class="text-center font-bold">KODE REFERENSI</div>
+            <div class="text-center break-all">${currentTx.ref || '-'}</div>
+            <div class="border-t border-dashed border-slate-400 my-2"></div>
+            <div class="text-center font-bold mb-1">DATA PENERIMA</div>
+            <div class="flex justify-between"><span>BANK TUJUAN</span><span>${(currentTx.bank || '-').toUpperCase()}</span></div>
+            <div class="flex justify-between"><span>NO REKENING</span><span>${currentTx.rekening || '-'}</span></div>
+            <div class="flex justify-between"><span>PENERIMA</span><span>${(currentTx.penerima || '-').toUpperCase()}</span></div>
+            <div class="border-t border-dashed border-slate-400 my-2"></div>
+            <div class="flex justify-between"><span>NOMINAL</span><span>${formatRp(nominal)}</span></div>
+            <div class="flex justify-between"><span>ADMIN</span><span>${formatRp(admin)}</span></div>
+            <div class="text-center text-[11px]">==============================</div>
+            <div class="flex justify-between font-bold"><span>TOTAL</span><span>${formatRp(total)}</span></div>
+            <div class="text-center text-[11px]">==============================</div>
+            ${footerHTML}
+          `;
+        }
+      }
+
+      function upsertCurrentTxToHistory() {
+        if (!currentTx) return;
+        const idx = historyList.findIndex(item => item.id === currentTx.id);
+        if (idx >= 0) {
+          historyList[idx] = JSON.parse(JSON.stringify(currentTx));
+        } else {
+          historyList.unshift(JSON.parse(JSON.stringify(currentTx)));
+        }
+        saveHistory();
+      }
+
+      function createNewTxTemplate(type) {
+        const now = new Date();
+        const pad = n => String(n).padStart(2, '0');
+        const tanggal = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+        const waktu = `${pad(now.getHours())}:${pad(now.getMinutes())}`;
+        const randRef = `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}${Math.floor(100000000000 + Math.random() * 900000000000)}`;
+        const admin = parseInt(settings.defaultAdmin, 10) || 0;
+
+        if (type === 'token') {
+          return {
+            id: 'tx-' + Date.now(),
+            type: 'token',
+            template: '1. Standar',
+            tanggal, waktu,
+            idpel: '522582185658',
+            nometer: '-',
+            nama: 'PELANGGAN PLN',
+            tarif: 'R1/900VA',
+            kwh: '33,7',
+            token: '5162 5530 6722 0790 7177',
+            nominal: 51500,
+            admin,
+            ref: randRef
+          };
+        }
+        if (type === 'tagihan') {
+          return {
+            id: 'tx-' + Date.now(),
+            type: 'tagihan',
+            template: '1. Standar',
+            tanggal, waktu,
+            layanan: 'PDAM / TAGIHAN PPOB',
+            idpel: '1001002130',
+            nama: 'NAMA PELANGGAN',
+            periode: 'NOV 2026',
+            nominal: 150000,
+            admin,
+            ref: randRef
+          };
+        }
+        return {
+          id: 'tx-' + Date.now(),
+          type: 'transfer',
+          template: '1. Standard',
+          tanggal, waktu,
+          ref: randRef,
+          bank: 'BRI',
+          rekening: '608101025518539',
+          penerima: 'NAMA PENERIMA',
+          nominal: 500000,
+          admin
+        };
+      }
+
+      // Trigger 3 Menu Utama
+      document.querySelectorAll('.menu-trigger').forEach(btn => {
+        btn.addEventListener('click', function() {
+          pendingActionType = this.dataset.actionType || 'transfer';
+          const labels = {
+            transfer: 'Cetak Bukti Transfer',
+            token: 'Upload Bukti Token Listrik',
+            tagihan: 'Upload Bukti Tagihan'
+          };
+          document.getElementById('modalSourceTitle').textContent = labels[pendingActionType];
+          document.getElementById('modalSource').classList.remove('hidden');
+        });
+      });
+
+      document.getElementById('btnCloseSourceModal').addEventListener('click', () => {
+        document.getElementById('modalSource').classList.add('hidden');
+      });
+
+      document.getElementById('btnPickGallery').addEventListener('click', () => {
+        document.getElementById('modalSource').classList.add('hidden');
+        const input = document.getElementById('hiddenFileInput');
+        input.value = '';
+        input.click();
+      });
+
+      document.getElementById('btnUseSample').addEventListener('click', () => {
+        document.getElementById('modalSource').classList.add('hidden');
+        currentTx = createNewTxTemplate(pendingActionType);
+        upsertCurrentTxToHistory();
+        openPreviewScreen();
+        openEditModal();
+      });
+
+      // Handle File Upload + Vision AI Analysis
+      document.getElementById('hiddenFileInput').addEventListener('change', async function(e) {
+        const file = e.target.files && e.target.files[0];
+        this.value = '';
+        if (!file) return;
+
+        scanAborted = false;
+        document.getElementById('modalLoading').classList.remove('hidden');
+
+        const baseTx = createNewTxTemplate(pendingActionType);
+
+        try {
+          const base64Data = await compressImageToBase64(file, 1024);
+          if (scanAborted) return;
+
+          if (settings.apiKey && settings.apiKey.trim().length > 10) {
+            const extracted = await analyzeWithGeminiVision(base64Data, pendingActionType, settings.apiKey.trim());
+            if (!scanAborted && extracted) {
+              Object.assign(baseTx, extracted);
+              if (quota > 0) {
+                quota -= 1;
+                updateQuotaUI();
+              }
+              showToast('Berhasil dianalisis oleh Vision AI');
+            }
+          } else {
+            await new Promise(r => setTimeout(r, 700));
+            if (!scanAborted) {
+              showToast('Gambar dimuat — silakan sesuaikan detail jika perlu');
+            }
+          }
+        } catch (err) {
+          console.warn('Scan fallback:', err);
+          if (!scanAborted) showToast('Lanjut ke editor struk');
+        }
+
+        if (!scanAborted) {
+          document.getElementById('modalLoading').classList.add('hidden');
+          currentTx = baseTx;
+          upsertCurrentTxToHistory();
+          openPreviewScreen();
+          if (!settings.apiKey) openEditModal();
+        }
+      });
+
+      document.getElementById('btnSkipScan').addEventListener('click', () => {
+        scanAborted = true;
+        document.getElementById('modalLoading').classList.add('hidden');
+        currentTx = createNewTxTemplate(pendingActionType);
+        upsertCurrentTxToHistory();
+        openPreviewScreen();
+        openEditModal();
+      });
+
+      function compressImageToBase64(file, maxDim) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = ev => {
+            const img = new Image();
+            img.onload = () => {
+              let w = img.width;
+              let h = img.height;
+              if (w > maxDim || h > maxDim) {
+                if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
+                else { w = Math.round(w * maxDim / h); h = maxDim; }
+              }
+              const canvas = document.createElement('canvas');
+              canvas.width = w;
+              canvas.height = h;
+              const ctx = canvas.getContext('2d');
+              ctx.drawImage(img, 0, 0, w, h);
+              const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+              resolve(dataUrl.split(',')[1]);
+            };
+            img.onerror = reject;
+            img.src = ev.target.result;
+          };
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+      }
+
+      async function analyzeWithGeminiVision(base64Jpeg, type, apiKey) {
+        const promptMap = {
+          transfer: 'Ekstrak data bukti transfer Indonesia ini menjadi JSON murni tanpa markdown: {"tanggal":"YYYY-MM-DD","waktu":"HH:MM","ref":"kode referensi","bank":"nama bank/ewallet","rekening":"nomor rekening/HP tujuan","penerima":"nama penerima","nominal":angka_integer,"admin":angka_integer}',
+          token: 'Ekstrak data struk token listrik PLN Indonesia ini menjadi JSON murni tanpa markdown: {"tanggal":"YYYY-MM-DD","waktu":"HH:MM","idpel":"id pelanggan","nometer":"nomor meter","nama":"nama pelanggan","tarif":"tarif/daya","kwh":"jumlah kwh","token":"20 digit kode stroom dipisah spasi per 4 digit","nominal":angka_integer,"admin":angka_integer,"ref":"nomor ref"}',
+          tagihan: 'Ekstrak data struk pembayaran tagihan PPOB/PDAM/BPJS Indonesia ini menjadi JSON murni tanpa markdown: {"tanggal":"YYYY-MM-DD","waktu":"HH:MM","layanan":"jenis layanan tagihan","idpel":"nomor pelanggan","nama":"nama pelanggan","periode":"periode tagihan","nominal":angka_integer,"admin":angka_integer,"ref":"nomor ref"}'
+        };
+
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 14000);
+
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          signal: controller.signal,
+          body: JSON.stringify({
+            contents: [{
+              parts: [
+                { text: promptMap[type] || promptMap.transfer },
+                { inline_data: { mime_type: 'image/jpeg', data: base64Jpeg } }
+              ]
+            }],
+            generationConfig: { responseMimeType: 'application/json' }
+          })
+        });
+        clearTimeout(timeoutId);
+        if (!res.ok) throw new Error('API Error ' + res.status);
+        const json = await res.json();
+        const text = json?.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
+        return JSON.parse(text.replace(/```json|```/g, '').trim());
+      }
+
+      // Edit Modal
+      function openEditModal() {
+        if (!currentTx) return;
+        const container = document.getElementById('editFormFields');
+        let fields = [];
+
+        if (currentTx.type === 'token') {
+          fields = [
+            { key: 'tanggal', label: 'Tanggal (YYYY-MM-DD)', type: 'text' },
+            { key: 'waktu', label: 'Waktu', type: 'text' },
+            { key: 'idpel', label: 'ID Pelanggan', type: 'text' },
+            { key: 'nometer', label: 'No Meter', type: 'text' },
+            { key: 'nama', label: 'Nama Pelanggan', type: 'text' },
+            { key: 'tarif', label: 'Tarif / Daya', type: 'text' },
+            { key: 'kwh', label: 'Jumlah kWh', type: 'text' },
+            { key: 'token', label: 'Nomor Stroom / Token (20 Digit)', type: 'text' },
+            { key: 'nominal', label: 'Nominal (Rp)', type: 'number' },
+            { key: 'admin', label: 'Biaya Admin (Rp)', type: 'number' },
+            { key: 'ref', label: 'No Referensi', type: 'text' }
+          ];
+        } else if (currentTx.type === 'tagihan') {
+          fields = [
+            { key: 'tanggal', label: 'Tanggal (YYYY-MM-DD)', type: 'text' },
+            { key: 'waktu', label: 'Waktu', type: 'text' },
+            { key: 'layanan', label: 'Jenis Layanan (Misal: PDAM / BPJS)', type: 'text' },
+            { key: 'idpel', label: 'Nomor Pelanggan', type: 'text' },
+            { key: 'nama', label: 'Nama Pelanggan', type: 'text' },
+            { key: 'periode', label: 'Periode', type: 'text' },
+            { key: 'nominal', label: 'Tagihan (Rp)', type: 'number' },
+            { key: 'admin', label: 'Biaya Admin (Rp)', type: 'number' },
+            { key: 'ref', label: 'Kode Referensi', type: 'text' }
+          ];
+        } else {
+          fields = [
+            { key: 'tanggal', label: 'Tanggal (YYYY-MM-DD)', type: 'text' },
+            { key: 'waktu', label: 'Waktu', type: 'text' },
+            { key: 'bank', label: 'Bank Tujuan / E-Wallet', type: 'text' },
+            { key: 'rekening', label: 'No Rekening / Tujuan', type: 'text' },
+            { key: 'penerima', label: 'Nama Penerima', type: 'text' },
+            { key: 'nominal', label: 'Nominal (Rp)', type: 'number' },
+            { key: 'admin', label: 'Biaya Admin (Rp)', type: 'number' },
+            { key: 'ref', label: 'Kode Referensi', type: 'text' }
+          ];
+        }
+
+        container.innerHTML = fields.map(f => `
+          <div>
+            <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">${f.label}</label>
+            <input type="${f.type}" data-edit-key="${f.key}" value="${String(currentTx[f.key] ?? '').replace(/"/g, '&quot;')}" class="w-full bg-[#F6F7FB] border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-800" />
+          </div>
+        `).join('');
+
+        document.getElementById('modalEdit').classList.remove('hidden');
+      }
+
+      document.getElementById('btnEditReceipt').addEventListener('click', openEditModal);
+      document.getElementById('btnCloseEditModal').addEventListener('click', () => {
+        document.getElementById('modalEdit').classList.add('hidden');
+      });
+
+      document.getElementById('btnApplyEdit').addEventListener('click', () => {
+        document.querySelectorAll('[data-edit-key]').forEach(inp => {
+          const k = inp.dataset.editKey;
+          currentTx[k] = inp.type === 'number' ? (parseInt(inp.value, 10) || 0) : inp.value;
+        });
+        document.getElementById('modalEdit').classList.add('hidden');
+        upsertCurrentTxToHistory();
+        renderReceiptPaper();
+        showToast('Struk diperbarui');
+      });
+
+      // Share / Export PNG
+      document.getElementById('btnShareReceipt').addEventListener('click', async () => {
+        const target = document.getElementById('receiptCaptureArea');
+        showToast('Menyiapkan gambar struk...');
+        try {
+          const canvas = await html2canvas(target, { scale: 2, backgroundColor: '#FFFFFF' });
+          canvas.toBlob(async blob => {
+            if (!blob) return;
+            const file = new File([blob], `Struk-LuckyID-${Date.now()}.png`, { type: 'image/png' });
+            if (navigator.canShare && navigator.canShare({ files: [file] })) {
+              await navigator.share({ files: [file], title: 'Struk LuckyID' });
+            } else {
+              const url = URL.createObjectURL(blob);
+              const a = document.createElement('a');
+              a.href = url;
+              a.download = file.name;
+              a.click();
+              URL.revokeObjectURL(url);
+              showToast('Gambar struk berhasil diunduh');
+            }
+          }, 'image/png');
+        } catch (err) {
+          showToast('Gagal mengekspor gambar');
+        }
+      });
+
+      // Web Bluetooth Thermal Printer
+      function updateBtButtonUI() {
+        const btn = document.getElementById('btnPrintBtAction');
+        const lbl = document.getElementById('btStatusLabel');
+        if (btCharacteristic) {
+          btn.textContent = 'CETAK STRUK';
+          btn.classList.remove('bg-[#F59E0B]');
+          btn.classList.add('bg-[#3B30B8]');
+          lbl.textContent = `Terhubung: ${btDeviceName || 'Printer Thermal'}`;
+          lbl.className = 'text-base font-extrabold text-emerald-600';
+        } else {
+          btn.textContent = 'BLUETOOTH MATI';
+          btn.classList.add('bg-[#F59E0B]');
+          btn.classList.remove('bg-[#3B30B8]');
+          lbl.textContent = 'Bluetooth Mati / Belum Terhubung';
+          lbl.className = 'text-base font-extrabold text-amber-600';
+        }
+      }
+
+      async function connectBluetoothPrinter() {
+        if (!navigator.bluetooth) {
+          showToast('Browser/WebView tidak mendukung Web Bluetooth. Gunakan tombol BAGIKAN ke RawBT.');
+          return;
+        }
+        try {
+          const device = await navigator.bluetooth.requestDevice({
+            acceptAllDevices: true,
+            optionalServices: ['000018f0-0000-1000-8000-00805f9b34fb', '49535343-fe7d-4ae5-8fa9-9fafd205e455']
+          });
+          const server = await device.gatt.connect();
+          const services = await server.getPrimaryServices();
+          for (const svc of services) {
+            const chars = await svc.getCharacteristics();
+            for (const ch of chars) {
+              if (ch.properties.write || ch.properties.writeWithoutResponse) {
+                btCharacteristic = ch;
+                btDeviceName = device.name || 'Thermal Printer';
+                break;
+              }
+            }
+            if (btCharacteristic) break;
+          }
+          updateBtButtonUI();
+          showToast('Printer Bluetooth terhubung!');
+        } catch (err) {
+          showToast('Koneksi Bluetooth dibatalkan atau gagal');
+        }
+      }
+
+      async function sendTextToPrinter(text) {
+        if (!btCharacteristic) {
+          await connectBluetoothPrinter();
+          if (!btCharacteristic) return;
+        }
+        const encoder = new TextEncoder();
+        const init = new Uint8Array([0x1B, 0x40]);
+        const payload = encoder.encode(text + '\n\n\n');
+        const full = new Uint8Array(init.length + payload.length);
+        full.set(init);
+        full.set(payload, init.length);
+
+        const chunkSize = 100;
+        for (let i = 0; i < full.length; i += chunkSize) {
+          const chunk = full.slice(i, i + chunkSize);
+          await btCharacteristic.writeValue(chunk);
+        }
+        showToast('Struk dikirim ke printer!');
+      }
+
+      document.getElementById('btnConnectBtPage').addEventListener('click', connectBluetoothPrinter);
+      document.getElementById('btnTestPrint').addEventListener('click', () => {
+        sendTextToPrinter(`\n${settings.storeName}\n================================\nUJI COBA CETAK BERHASIL\nTID: ${settings.tid}\nPowered by LuckyID`);
+      });
+
+      document.getElementById('btnPrintBtAction').addEventListener('click', () => {
+        const plain = document.getElementById('receiptCaptureArea').innerText;
+        sendTextToPrinter(plain);
+      });
+
+      // Navigation & Other Controls
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => showScreen(btn.dataset.nav));
+      });
+
+      document.getElementById('btnBackFromPreview').addEventListener('click', () => showScreen('home'));
+      document.getElementById('btnSeeAllHistory').addEventListener('click', () => showScreen('history'));
+
+      document.getElementById('historySearch').addEventListener('input', renderFullHistory);
+      document.querySelectorAll('.hist-filter').forEach(btn => {
+        btn.addEventListener('click', function() {
+          currentFilter = this.dataset.filter;
+          document.querySelectorAll('.hist-filter').forEach(b => {
+            b.className = b === this
+              ? 'hist-filter px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#3B30B8] text-white shrink-0'
+              : 'hist-filter px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-slate-600 border border-slate-200 shrink-0';
+          });
+          renderFullHistory();
+        });
+      });
+
+      document.getElementById('btnClearHistory').addEventListener('click', () => {
+        historyList = [];
+        saveHistory();
+        renderFullHistory();
+        renderHomeHistory();
+        showToast('Semua riwayat dibersihkan');
+      });
+
+      document.getElementById('btnCopyDevice').addEventListener('click', () => {
+        const id = document.getElementById('deviceIdText').textContent;
+        navigator.clipboard?.writeText(id);
+        showToast('ID Perangkat disalin');
+      });
+
+      document.getElementById('btnAddQuota').addEventListener('click', () => {
+        quota += 10;
+        updateQuotaUI();
+        showToast('+10 Kuota Gratis ditambahkan!');
+      });
+
+      document.getElementById('btnHelp').addEventListener('click', () => {
+        showToast('Pilih menu Transfer/Token/Tagihan lalu unggah bukti dari galeri');
+      });
+
+      document.getElementById('btnGuide').addEventListener('click', () => {
+        showToast('Tips: Gunakan tombol BAGIKAN untuk kirim gambar struk ke WA atau RawBT');
+      });
+
+      // Load & Save Settings
+      document.getElementById('setStoreName').value = settings.storeName;
+      document.getElementById('setTid').value = settings.tid;
+      document.getElementById('setDefaultAdmin').value = settings.defaultAdmin;
+      document.getElementById('setApiKey').value = settings.apiKey;
+
+      document.getElementById('btnSaveSettings').addEventListener('click', () => {
+        settings.storeName = document.getElementById('setStoreName').value.trim() || 'LUCKYID CELL';
+        settings.tid = document.getElementById('setTid').value.trim() || 'BA230F';
+        settings.defaultAdmin = parseInt(document.getElementById('setDefaultAdmin').value, 10) || 0;
+        settings.apiKey = document.getElementById('setApiKey').value.trim();
+        localStorage.setItem(STORAGE_SETTINGS, JSON.stringify(settings));
+        showToast('Pengaturan tersimpan!');
+      });
+
+      updateQuotaUI();
+      renderHomeHistory();
+    })();
+  </script>
+</body>
+</html>

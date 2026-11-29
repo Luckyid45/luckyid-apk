@@ -1,0 +1,16 @@
+{
+  "name": "luckyid-printer",
+  "version": "1.0.0",
+  "description": "LuckyID - Cetak Struk Thermal Bluetooth & Vision AI",
+  "main": "index.js",
+  "scripts": {
+    "build": "echo 'Static web app ready'"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/core": "^6.1.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2"
+  }
+}
